@@ -71,20 +71,23 @@ def pruefe_repo(repo, f):
             f"Log öffnen: {r['html_url']}"))
 
 def pruefe_remix(f):
-    tag = NOW.day
-    if not (2 <= tag <= 10):
-        return
+    """Trial-Reels Tagesplanung (seit 13.11.): posted muss Eintraege ab heute enthalten, last_attempt hoechstens 4 Tage alt."""
     s, d = get("repos/js474/flipper-reel-remix/contents/state.json")
     if s != 200:
         return  # Nicht lesbar ist oben schon als Befund gemeldet
     state = json.loads(base64.b64decode(d["content"]))
-    monat = NOW.strftime("%Y-%m")
-    if state.get("last_run") != monat:
-        f.append(finding(f"Trial-Reel-Remix {monat} nicht eingeplant",
-            f"state.json: last_run={state.get('last_run')}, last_attempt={state.get('last_attempt')}. "
-            + ("Lauf wurde in diesem Monat nie gestartet." if not str(state.get('last_attempt','')).startswith(monat) else "Lauf wurde gestartet, aber nichts eingeplant."),
+    heute = NOW.strftime("%Y-%m-%d")
+    zukunft = [p for p in state.get("posted", []) if str(p.get("date", "")) >= heute]
+    la = str(state.get("last_attempt", ""))
+    try:
+        alt = (NOW.date() - datetime.fromisoformat(la).date()).days
+    except Exception:
+        alt = 99
+    if not zukunft or alt > 4:
+        f.append(finding(f"Trial-Reels ab {heute} nicht eingeplant",
+            f"state.json: last_attempt={la}, Einträge ab heute in posted: {len(zukunft)}.",
             "state.json gelesen.",
-            "Aufgabe Trial-Reel-Remix in Claude Code einmal von Hand starten" + (", Remix manuell anstoßen." if tag >= 8 else ", der Tageslauf holt bis zum 7. nach.")))
+            "Aufgabe Trial-Reels Tagesplanung (trig_01WsDP9kKf7CzSt5KpvyAFk9) einmal nachstarten."))
 
 def selbstpruefung(f):
     """Woechentlich: prueft, ob der Waechter selbst alles erreicht, was er braucht."""
