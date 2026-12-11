@@ -1,0 +1,984 @@
+{
+ "stand": "2026-12-11",
+ "zeitraum_ab": "2026-11-06",
+ "feeds_ok": [
+  {
+   "quelle": "Deutsche Bundesbank",
+   "url": "https://www.bundesbank.de/service/rss/de/633290/feed.rss",
+   "eintraege": 10,
+   "neuester": "2026-12-11"
+  },
+  {
+   "quelle": "Deutsche Bundesbank, Pressenotizen",
+   "url": "https://www.bundesbank.de/service/rss/de/633286/feed.rss",
+   "eintraege": 10,
+   "neuester": "2026-12-11"
+  },
+  {
+   "quelle": "Destatis",
+   "url": "https://www.destatis.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/Aktuell.xml",
+   "eintraege": 10,
+   "neuester": "2026-12-11"
+  },
+  {
+   "quelle": "EZB",
+   "url": "https://www.ecb.europa.eu/rss/press.html",
+   "eintraege": 15,
+   "neuester": "2026-12-10"
+  },
+  {
+   "quelle": "ifo Institut",
+   "url": "https://www.ifo.de/rss",
+   "eintraege": 50,
+   "neuester": "2026-12-11"
+  },
+  {
+   "quelle": "DIW Berlin",
+   "url": "https://www.diw.de/de/rss_press.xml",
+   "eintraege": 20,
+   "neuester": "2026-12-09"
+  },
+  {
+   "quelle": "IW Köln",
+   "url": "https://www.iwkoeln.de/rss/iw-pressemitteilungen.xml",
+   "eintraege": 10,
+   "neuester": "2026-12-05"
+  },
+  {
+   "quelle": "IW Köln, Immobilienmärkte",
+   "url": "https://www.iwkoeln.de/rss/immobilienmaerkte.xml",
+   "eintraege": 10,
+   "neuester": "2026-12-11"
+  },
+  {
+   "quelle": "vdp Pfandbriefbanken",
+   "url": "https://www.pfandbrief.de/feed/",
+   "eintraege": 10,
+   "neuester": "2026-12-11"
+  },
+  {
+   "quelle": "vdp Pfandbriefbanken, Presseportal",
+   "url": "https://www.presseportal.de/rss/pm_29608.rss2?langid=1",
+   "eintraege": 15,
+   "neuester": "2026-12-11"
+  },
+  {
+   "quelle": "GdW",
+   "url": "https://www.gdw.de/feed/",
+   "eintraege": 10,
+   "neuester": "2026-12-10"
+  },
+  {
+   "quelle": "Haus & Grund",
+   "url": "https://www.hausundgrund.de/rss/rss.xml",
+   "eintraege": 372,
+   "neuester": "2026-12-09"
+  },
+  {
+   "quelle": "Europace",
+   "url": "https://europace.de/feed/",
+   "eintraege": 20,
+   "neuester": "2026-11-23"
+  },
+  {
+   "quelle": "Interhyp",
+   "url": "https://www.presseportal.de/rss/pm_12620.rss2?langid=1",
+   "eintraege": 15,
+   "neuester": "2026-11-12"
+  },
+  {
+   "quelle": "ImmoScout24",
+   "url": "https://www.presseportal.de/rss/pm_31321.rss2?langid=1",
+   "eintraege": 15,
+   "neuester": "2026-12-10"
+  },
+  {
+   "quelle": "immowelt",
+   "url": "https://www.presseportal.de/rss/pm_24964.rss2?langid=1",
+   "eintraege": 15,
+   "neuester": "2026-12-09"
+  },
+  {
+   "quelle": "Bundesagentur für Arbeit",
+   "url": "https://www.presseportal.de/rss/pm_6776.rss2?langid=1",
+   "eintraege": 15,
+   "neuester": "2026-12-03"
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "url": "https://www.haufe.de/xml/rss_129130.xml",
+   "eintraege": 30,
+   "neuester": "2026-12-11"
+  },
+  {
+   "quelle": "Sprengnetter",
+   "url": "https://www.sprengnetter.de/feed/",
+   "eintraege": 10,
+   "neuester": "2026-12-11"
+  },
+  {
+   "quelle": "BFW Bundesverband",
+   "url": "https://www.bfw-bund.de/feed/",
+   "eintraege": 10,
+   "neuester": "2026-12-09"
+  },
+  {
+   "quelle": "IVD Immobilienverband",
+   "url": "https://ivd.net/feed/",
+   "eintraege": 10,
+   "neuester": "2026-12-09"
+  },
+  {
+   "quelle": "Tagesschau Wirtschaft",
+   "url": "https://www.tagesschau.de/wirtschaft/index~rss2.xml",
+   "eintraege": 18,
+   "neuester": "2026-12-11"
+  },
+  {
+   "quelle": "Spiegel Wirtschaft",
+   "url": "https://www.spiegel.de/wirtschaft/index.rss",
+   "eintraege": 20,
+   "neuester": "2026-12-11"
+  }
+ ],
+ "feeds_fehler": {
+  "bulwiengesa": "https://bulwiengesa.de/de/feed: HTTPError: HTTP Error 429: Too Many Requests",
+  "Bundesgerichtshof": "https://www.bundesgerichtshof.de/DE/Service/RSSFeed/Function/RSS_PM.xml?nn=373238: HTTPError: HTTP Error 403: Forbidden",
+  "Bundesfinanzministerium": "https://www.bundesfinanzministerium.de/SiteGlobals/Functions/RSSFeed/DE/Pressemitteilungen/RSSPressemitteilungen.xml: HTTPError: HTTP Error 503: Service Temporarily Unavailable",
+  "FAZ Wirtschaft": "https://www.faz.net/rss/aktuell/wirtschaft/: HTTPError: HTTP Error 302: Moved Temporarily"
+ },
+ "meldungen": [
+  {
+   "quelle": "Deutsche Bundesbank",
+   "titel": "Die deutsche Zahlungsbilanz im Oktober 2026",
+   "link": "https://www.bundesbank.de/de/presse/pressemitteilungen/die-deutsche-zahlungsbilanz-im-oktober-2026-1018436",
+   "datum": "2026-12-11",
+   "teaser": "Die deutsche Leistungsbilanz verzeichnete im Oktober 2026 einen Überschuss von 14,2 Mrd €. Das Ergebnis lag um 7,5 Mrd € unter dem Niveau des Vormonats. Dazu trug vor allem ein geringerer Aktivsaldo im Warenhandel bei. Hinzu kam ein kleineres Plus im Bereich der „unsichtbaren“ Leistungstransaktionen, die neben Dienstleistungen auch Primär- und Sekundäreinkommen umfassen.",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "Destatis",
+   "titel": "Unternehmensinsolvenzen im September 2026: +13,4 % gegenüber September 2025",
+   "link": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_435_52411.html",
+   "datum": "2026-12-11",
+   "teaser": "Im September 2026 haben die deutschen Amtsgerichte 2 200 beantragte Unternehmensinsolvenzen registriert. Wie das Statistische Bundesamt (Destatis) mitteilt, waren das 13,4 % mehr als im Vorjahresmonat. Bei den Ergebnissen ist zu berücksichtigen, dass die Anträge erst nach der ersten Entscheidung des Insolvenzgerichts in die Statistik einfließen. Der tatsächliche Zeitpunkt des Insolvenzantrags lieg",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "IW Köln, Immobilienmärkte",
+   "titel": "Immobilienwirtschaft blickt skeptisch auf 2027",
+   "link": "https://www.iwkoeln.de/studien/ralph-henger-michael-voigtlaender-edgar-schmitz-immobilienwirtschaft-blickt-skeptisch-auf-2027.html?utm_source=rss",
+   "datum": "2026-12-11",
+   "teaser": "Die Winterbefragung des ZIA-IW-Immobilienstimmungsindex (ISI) zeigt eine erneute Eintrübung der Stimmung in der Immobilienwirtschaft. Nach der leichten Erholung im Herbst fällt das Immobilienklima im vierten Quartal 2026 um 6,2 Punkte auf –4,9 Punkte.",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "vdp Pfandbriefbanken",
+   "titel": "Verena Hubertz: Wir brauchen privates Kapital für einen funktionierenden Wohnungsmarkt in Deutschland“",
+   "link": "https://www.pfandbrief.de/verena-hubertz-wir-brauchen-privates-kapital-fuer-einen-funktionierenden-wohnungsmarkt-in-deutschland/",
+   "datum": "2026-12-11",
+   "teaser": "Bundesbauministerin spricht vor 350 Gästen auf vdp-Jahresempfang \n The post  Verena Hubertz: Wir brauchen privates Kapital für einen funktionierenden Wohnungsmarkt in Deutschland“  appeared first on  vdp - Verband Deutscher Pfandbriefbanken .",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "vdp Pfandbriefbanken, Presseportal",
+   "titel": "Verena Hubertz: Wir brauchen privates Kapital für einen funktionierenden Wohnungsmarkt in Deutschland",
+   "link": "https://www.presseportal.de/pm/29608/6408645",
+   "datum": "2026-12-11",
+   "teaser": "Verband deutscher Pfandbriefbanken (vdp) e.V.: Berlin (ots) - - Bundesbauministerin spricht vor 350 Gästen auf vdp-Jahresempfang Die Bundesministerin für Wohnen, Stadtentwicklung und Bauwesen Verena Hubertz bekräftigte am Donnerstagabend in Berlin, im Schulterschluss mit der Kreditwirtschaft ...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "Immobilienstimmung kippt zum Jahresende: Wohnklima stürzt ab, Mieterwartung steigt",
+   "link": "https://www.haufe.de/immobilien/entwicklung-vermarktung/marktanalysen/zia-iw-immobilienstimmungsindex-geschaeftslage-und-aussicht_84324_525722.html",
+   "datum": "2026-12-11",
+   "teaser": "Die Immobilienwirtschaft bewertet ihre Lage zum Jahresende deutlich schlechter. Das Wohnklima im ZIA-IW-Index fällt um 10,3 Punkte auf minus 15,1 Punkte. Gleichzeitig erwarten 87,2 Prozent der Bestandshalter für die kommenden zwölf Monate höhere Mieten.  Mehr zum Thema 'Startup'...   Mehr zum Thema 'Immobilienmarkt'...   Mehr zum Thema 'Immobilienbranche'...   Mehr zum Thema 'Immobilienwirtschaft'",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "EEG-Reform 2027: Einspeisevergütung für Solaranlagen bis 2031 gesichert",
+   "link": "https://www.haufe.de/immobilien/wirtschaft-politik/eeg-erneuerbare-energien-gesetz_84342_559758.html",
+   "datum": "2026-12-11",
+   "teaser": "Wirtschaftsministerin Reiche wollte die Förderung für Ökostrom vom Dach stark kürzen. Der Bundestag hat nun die EEG-Reform 2027 verabschiedet: Solaranlagen bis 20 Kilowatt bekommen bis Ende 2030 noch eine feste Einspeisevergütung – 20 Jahre garantiert.  Mehr zum Thema 'Solarenergie'...   Mehr zum Thema 'Photovoltaik'...   Mehr zum Thema 'Erneuerbare Energien'...",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "Steuercheck zum Jahreswechsel: Was Vermieter beim Finanzamt herausholen können",
+   "link": "https://www.haufe.de/immobilien/verwaltung/steuern-sparen-als-vermieter-was-zum-jahreswechsel-zaehlt_258_705378.html",
+   "datum": "2026-12-11",
+   "teaser": "Zum Jahreswechsel lohnt sich für Vermieter ein genauer Blick auf Abschreibungen, Sanierungskosten und Mietausfall. Wer jetzt handelt, zahlt beim nächsten Steuerbescheid weniger.   Mehr zum Thema 'AfA'...   Mehr zum Thema 'Steuern'...   Mehr zum Thema 'Vermieter'...   Mehr zum Thema 'Finanzamt'...   Mehr zum Thema 'Immobilien'...   Mehr zum Thema 'Vermietung'...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Sprengnetter",
+   "titel": "Sprengnetter bringt im Januar die Immobilienbranche nach Bonn",
+   "link": "https://www.sprengnetter.de/2026/12/11/branchenauftakt-2027/",
+   "datum": "2026-12-11",
+   "teaser": "Branchenauftakt 2027 Nach dem Umzug des Unternehmenssitzes von Bad Neuenahr-Ahrweiler nach Bonn im Jahr 2026 richtet Sprengnetter auch seine beiden Jahresauftaktveranstaltungen erstmals in der Bundesstadt aus und bringt Makler:innen, Sachverständige und Fachleute der Immobilienwirtschaft im GOP Varieté-Theater Bonn zusammen. 35. Jahreskongress Immobilienbewertung Seit 1993 bringt der Jahreskongres",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Tagesschau Wirtschaft",
+   "titel": "Marktbericht: Ist der KI-Boom zu Ende?",
+   "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-dow-geldanlage-fed-inflation-100.html",
+   "datum": "2026-12-11",
+   "teaser": "Zinssorgen sowie Ängste um den Fortgang des KI-Booms in den USA schwappen derzeit geballt über den Atlantik. Dem konnte sich der DAX nicht entziehen. Er beendet die Woche mit Verlusten.",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "Spiegel Wirtschaft",
+   "titel": "Börse: Zinsängste sorgen für anhaltende Dax-Talfahrt",
+   "link": "https://www.spiegel.de/wirtschaft/boerse-zinsaengste-sorgen-fuer-anhaltende-dax-talfahrt-a-278523d5-b5a1-4c56-8b30-7b0d2730af28#ref=rss",
+   "datum": "2026-12-11",
+   "teaser": "Die Sorgen der Anleger vor steigenden Zinsen legen sich wie Mehltau auf die Stimmung an den Börsen. Der Dax notiert zum Handelsauftakt tief im Minus.",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Spiegel Wirtschaft",
+   "titel": "Jensen Huang: Nvidia will strategisch wichtige Chips nur noch vermieten",
+   "link": "https://www.spiegel.de/wirtschaft/nvidia-will-strategisch-wichtige-chips-nur-noch-vermieten-a-11acebd6-3bdf-402c-9bcb-d8e992237c57#ref=rss",
+   "datum": "2026-12-11",
+   "teaser": "Zum dritten Mal innerhalb weniger Tage muss sich Nvidia-Chef Jensen Huang den Fragen des US-Kongresses stellen. Mit einer Änderung des Geschäftsmodells versucht er, seine Kritiker zu beschwichtigen.",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Spiegel Wirtschaft",
+   "titel": "Fed-Zinsentscheid: Donald Trump wütet gegen Kevin Warsh nach Zinserhöhung",
+   "link": "https://www.spiegel.de/wirtschaft/fed-zinsentscheid-trump-wuetet-gegen-fed-chef-warsh-nach-zinserhoehung-a-c35bfcf2-8848-4040-af94-bdd2305407ba#ref=rss",
+   "datum": "2026-12-11",
+   "teaser": "Donald Trump hatte Kevin Warsh einst persönlich für die Leitung der US-Notenbank ausgewählt. Doch nun macht der Wunschkandidat nicht, was der US-Präsident wünscht. Die Reaktion aus dem Oval Office hat es in sich.",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Destatis",
+   "titel": "Inflationsrate im November 2026 bei +2,6 %",
+   "link": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_429_611.html",
+   "datum": "2026-12-10",
+   "teaser": "Die Inflationsrate in Deutschland – gemessen als Veränderung des Verbraucherpreisindex (VPI) zum Vorjahresmonat – lag im November 2026 bei +2,6 %. Damit hat sich der Anstieg der Verbraucherpreise den zweiten Monat in Folge abgeschwächt (Oktober 2026: +2,8 %; September 2026: +3,3 %). \"Die Inflationsrate ging im November weiter zurück\", sagt Ruth Brand, Präsidentin des Statistischen Bundesamtes (Des",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Destatis",
+   "titel": "Jeder sechste Haushalt nutzt smarte Energiemanagement-Systeme",
+   "link": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_431_639.html",
+   "datum": "2026-12-10",
+   "teaser": "Im Jahr 2025 verfügte gut jeder sechste private Haushalt in Deutschland (17 % oder 6,5 Millionen Haushalte) über smarte Energiemanagement-Systeme wie intelligente Thermostate, Strommesser oder Beleuchtung. Diese Systeme können die effiziente Energiesteuerung unterstützen und zum Energiesparen beitragen, indem sie zum Beispiel die Heizung beim Öffnen eines Fensters herunterregeln oder die Beleuchtu",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "GdW",
+   "titel": "GdW-Stellungnahme zum Entwurf eines Gesetzes zur Änderung des Kraft-Wärme-Kopplungsgesetzes und zur Änderung weiterer energierechtlicher Vorschriften",
+   "link": "https://www.gdw.de/downloads/stellungnahmen/gdw-stellungnahme-zum-entwurf-eines-gesetzes-zur-aenderung-des-kraft-waerme-kopplungsgesetzes-und-zur-aenderung-weiterer-energierechtlicher-vorschriften/",
+   "datum": "2026-12-10",
+   "teaser": "Der Beitrag  GdW-Stellungnahme zum Entwurf eines Gesetzes zur Änderung des Kraft-Wärme-Kopplungsgesetzes und zur Änderung weiterer energierechtlicher Vorschriften  erschien zuerst auf  Die Wohnungswirtschaft Deutschland .",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "ImmoScout24",
+   "titel": "Vom Weihnachtsbaum bis zum Dielenboden: Wie KI die Wohnungssuche vereinfacht",
+   "link": "https://www.presseportal.de/pm/31321/6407206",
+   "datum": "2026-12-10",
+   "teaser": "ImmoScout24:  Vom Weihnachtsbaum bis zum Dielenboden: Wie KI die Wohnungssuche vereinfacht Die Weihnachtszeit ist da: In den Fenstern leuchten Sterne, auf den Tischen stehen Adventskränze und in vielen Wohnzimmern funkeln bereits die Weihnachtsbäume. Auch in ...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "CBRE-Empirica-Leerstandsindex 2026: 508.000 leere Wohnungen – und trotzdem schwer eine zu finden",
+   "link": "https://www.haufe.de/immobilien/entwicklung-vermarktung/marktanalysen/cbre-empirica-leerstandsindex_84324_612148.html",
+   "datum": "2026-12-10",
+   "teaser": "Der Leerstand sinkt. Aber nicht dort, wo Wohnungen gebraucht werden. In Wachstumsregionen liegt die Quote bei 1,3 Prozent. In Freiburg im Breisgau, München und Frankfurt am Main fast bei null. Bis 2028 wird es noch enger.  Mehr zum Thema 'Leerstand'...   Mehr zum Thema 'Wohnungsmarkt'...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "Vorrang für den Wohnungsbau: Bundestag beschließt neues Baurecht",
+   "link": "https://www.haufe.de/immobilien/wirtschaft-politik/bundestag-beschliesst-novelle-des-baugesetzbuchs_84342_175786.html",
+   "datum": "2026-12-10",
+   "teaser": "Der Bundestag hat die BauGB-Novelle beschlossen. Der Wohnungsbau bekommt Vorrang, der Bauturbo wird bis 2033 verlängert und Planungsverfahren werden weiter vereinfacht. Stimmt der Bundesrat zu, kann das neue Baurecht am 1.1.2027 in Kraft treten.  Mehr zum Thema 'Gesetzgebung'...   Mehr zum Thema 'Wohnungsbau'...   Mehr zum Thema 'Bauwirtschaft'...   Mehr zum Thema 'Immobilienbranche'...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "Bundeseigene Liegenschaften im Wandel: BImA-Grundstücke: Verbilligung läuft, Konversion gestoppt",
+   "link": "https://www.haufe.de/immobilien/wirtschaft-politik/haushaltsgesetz-aenderungen-bei-vergabe-bundeseigener-immobilien_84342_456942.html",
+   "datum": "2026-12-10",
+   "teaser": "Die BImA vergibt Bundesgrundstücke weiter vergünstigt – 35.000 Euro Bonus pro Sozialwohnung bei einem Budget von 175 Millionen Euro. Doch seit Oktober 2025 gilt ein Moratorium: Militärische Konversionsflächen sind für zivile Nutzung weitgehend gesperrt.  Mehr zum Thema 'Bundestag'...   Mehr zum Thema 'Immobilien'...   Mehr zum Thema 'Kommunen'...   Mehr zum Thema 'Grundstück'...",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "Digitaler Zwilling: Vom digitalen Wohngebäude zum digitalen Betrieb",
+   "link": "https://www.haufe.de/immobilien/wohnungswirtschaft/digitaler-zwilling-im-wohnungsbestand-nutzen-und-kosten_260_705332.html",
+   "datum": "2026-12-10",
+   "teaser": "Die Heizung fällt aus, ein Mieter meldet den Defekt. Dann beginnt die Suche: Welche Anlage ist betroffen, wann wurde sie gewartet und wer ist zuständig? Ein digitaler Zwilling führt Anlagen-, Wartungs- und Vertragsdaten zusammen.  Mehr zum Thema 'Wohnungswirtschaft'...   Mehr zum Thema 'Digitalisierung'...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Tagesschau Wirtschaft",
+   "titel": "Nach Leitzinserhöhung - Trump schimpft über US-Notenbank",
+   "link": "https://www.tagesschau.de/wirtschaft/weltwirtschaft/leitzinserhoehung-trump-us-notenbank-100.html",
+   "datum": "2026-12-10",
+   "teaser": "Kevin Warsh war der Wunschkandidat von US-Präsident Trump für die Notenbank. Doch anders als von Trump gewünscht, senkt der Fed-Chef den Leitzins nicht, sondern erhöht ihn. Trumps Reaktion: eine Schimpftirade. Von Martin Ganslmeier.",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Tagesschau Wirtschaft",
+   "titel": "Kriminelles Vermögen einziehen - warum ist es so schwer?",
+   "link": "https://www.tagesschau.de/wirtschaft/finanzen/finanzkriminalitaet-vermoegen-100.html",
+   "datum": "2026-12-10",
+   "teaser": "Kriminelle Clans sind trickreich bei der Geldwäsche. Der Staat scheitert oft am Nachweis, dass Vermögen aus Straftaten stammt. Das Land Berlin will die Beweislast umdrehen, der Bund setzt auf ein neues Zollgesetz. Was hilft? Von S. Kleine.",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "Deutsche Bundesbank",
+   "titel": "Joachim Nagel: “2% inflation target is getting across in markets” | Interview with WirtschaftsWoche",
+   "link": "https://www.bundesbank.de/en/press/interviews/have-you-done-a-good-job-mr-nagel--1018234",
+   "datum": "2026-12-09",
+   "teaser": "In an interview with German business magazine “WirtschaftsWoche”, Bundesbank President Joachim Nagel told Maja Brankovic and Henrike Adamsen how he summed up the year 2026. He singled out the conflict in the Persian Gulf as the driver of inflation, saying the ECB Governing Council had responded with policy rate hikes and might have to act again in December. The surveys are showing that our medium-",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Deutsche Bundesbank",
+   "titel": "Joachim Nagel: „Inflationsziel von zwei Prozent kommt im Markt an“ | Interview mit WirtschaftsWoche",
+   "link": "https://www.bundesbank.de/de/presse/interviews/haben-sie-einen-guten-job-gemacht-herr-nagel--1018192",
+   "datum": "2026-12-09",
+   "teaser": "Im Interview mit der WirtschaftsWoche sprach Bundesbankpräsident Nagel mit Maja Brankovic und Henrike Adamsen über seine Bilanz des Jahres 2026. Für den Preisauftrieb habe insbesondere der Konflikt am Persischen Golf gesorgt; darauf habe der EZB‑Rat mit Zinserhöhungen reagiert: Möglicherweise müssen wir im Dezember noch einmal nachlegen. Die Umfragen zeigen: Unser mittelfristiges Inflationsziel vo",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "DIW Berlin",
+   "titel": "Erholung ohne Fundament: Deutsche Wirtschaft verliert nach kräftigem Jahr 2026 an Schwung",
+   "link": "https://www.diw.de/de/diw_01.c.1028730.de/erholung_ohne_fundament__deutsche_wirtschaft_verliert_nach_kraeftigem_jahr_2026_an_schwung.html",
+   "datum": "2026-12-09",
+   "teaser": "DIW Berlin erwartet für 2026 Wachstum von 1,3 Prozent, für 2027 und 2028 jedoch nur noch 0,9 beziehungsweise 0,4 Prozent – Erholung wird fast nur vom Staat getragen – Unternehmensinvestitionen bleiben schwach – Inflation steigt 2027 wohl auf über drei Prozent – Weltwirtschaft wächst dank KI-Boom ...",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "Haus & Grund",
+   "titel": "Milieuschutz: Koalition muss ihr Versprechen halten",
+   "link": "https://www.hausundgrund.de/milieuschutz-koalition-muss-ihr-versprechen-halten",
+   "datum": "2026-12-09",
+   "teaser": "Milieuschutz: Koalition muss ihr Versprechen halten \nHaus & Grund kritisiert Missachtung der Lebensleistung selbstnutzender Eigentümer \n \nBerlin, 10. Dezember 2026 \nAnlässlich der morgigen Beratung der Baugesetzbuchnovelle im Deutschen Bundestag fordert Haus & Grund Deutschland, das Versprechen des Koalitionsvertrags einzuhalten und selbstnutzende Wohnungseigentümer vom Milieuschutz auszunehmen. S",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "immowelt",
+   "titel": "Wer braucht schon ein Haus? Deutschlands exklusivste Mietwohnungen auf bis zu drei Etagen - mit Garten und Whirlpool",
+   "link": "https://www.presseportal.de/pm/24964/6406490",
+   "datum": "2026-12-09",
+   "teaser": "immowelt: Nürnberg (ots) - Ein immowelt Ranking der 10 exklusivsten Mietwohnungen, die 2026 auf immowelt.de angeboten wurden, zeigt: - Spitzenreiter: 18.000 Euro Kaltmiete im Monat für eine Wohnung in Berlin-Dahlem - Hauptstadt des Luxuswohnens: 6 der 10 ...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "Berliner Vergesellschaftung: 16 Milliarden Euro: Eine riskante Wohnungswette",
+   "link": "https://www.haufe.de/immobilien/wirtschaft-politik/berlin-gescheitertes-labor-der-wohnungspolitik_84342_599272.html",
+   "datum": "2026-12-09",
+   "teaser": "Rot-Grün-Rot einigt sich in Berlin: 160.000 Wohnungen sollen vergesellschaftet werden – für 16 Milliarden Euro. Ein Tabubruch? Artikel 15 Grundgesetz steht seit 1949 im Gesetz. Angewendet wurde er noch nie. Verfassungsbeschwerden sind zu erwarten.  Mehr zum Thema 'Miete'...   Mehr zum Thema 'Berlin'...   Mehr zum Thema 'Wohnungspolitik'...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "Rechtsprechung: Urteile zu Erbe, Erbschaftsteuer und Immobilien",
+   "link": "https://www.haufe.de/immobilien/wirtschaft-politik/erbe-erbschaftsteuer-und-immobilien-urteile-im-ueberblick_84342_671336.html",
+   "datum": "2026-12-09",
+   "teaser": "Wer eine Immobilie erbt, kann Fehler machen, die teuer werden. Gerichte haben klare Antworten geliefert. Zuletzt der Bundesfinanzhof: Ein Gutachten zum Grundstückswert darf das Finanzamt nicht einfach ignorieren.  Mehr zum Thema 'Immobilien'...   Mehr zum Thema 'Erbschaftsteuer'...   Mehr zum Thema 'Rechtsprechung'...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "BGH: Wartungskosten ohne Kostendeckel umlegbar",
+   "link": "https://www.haufe.de/immobilien/verwaltung/bgh-wartungskosten-ohne-kostendeckel-umlegbar_258_705242.html",
+   "datum": "2026-12-09",
+   "teaser": "Vermieter von Gewerbeflächen können die Wartungskosten für Gemeinschaftsanlagen eines Einkaufszentrums ohne Obergrenze formularmäßig auf Mieter umlegen. Instandhaltungs- und Instandsetzungskosten sind nur mit Obergrenze umlagefähig.  Mehr zum Thema 'Betriebskosten'...   Mehr zum Thema 'Betriebskostenabrechnung'...   Mehr zum Thema 'Nebenkostenabrechnung'...   Mehr zum Thema 'Mietrecht'...",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "Weniger Neugeschäft, steigende Margen: Finanzierer starten pessimistisch ins neue Jahr",
+   "link": "https://www.haufe.de/immobilien/investment/bfquartalsbarometer-truebe-lage-bei-immobilienfinanzierung_256_509400.html",
+   "datum": "2026-12-09",
+   "teaser": "Das BF.Quartalsbarometer sinkt im vierten 2026 auf minus 33,57 Punkte. Das ist der tiefste Stand des Jahres. Knapp die Hälfte der Immobilienfinanzierer meldet schlechtere Bedingungen, 65 Prozent fürchten die Folgen steigender Staatsschulden.  Mehr zum Thema 'Immobilienmarkt'...   Mehr zum Thema 'Immobilienfinanzierung'...",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "KI in der Wohnungswirtschaft: Eigene KI-Plattform: Datenhoheit für Wohnungsunternehmen",
+   "link": "https://www.haufe.de/immobilien/wohnungswirtschaft/eigene-ki-plattform-datenhoheit-fuer-wohnungsunternehmen_260_705202.html",
+   "datum": "2026-12-09",
+   "teaser": "Die Sozialbau Kempten setzt auf eine KI-Plattform, die im eigenen Haus betrieben wird und Sprachmodelle aus einem EU-Rechenzentrum nutzt. Ein Erfahrungsbericht zu Auswahl, Kosten, Einführung und Lerneffekten.  Mehr zum Thema 'Wohnungswirtschaft'...   Mehr zum Thema 'Digitalisierung'...   Mehr zum Thema 'Künstliche Intelligenz (KI)'...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "BFW Bundesverband",
+   "titel": "Jung, kaufwillig, ausgebremst",
+   "link": "https://www.bfw-bund.de/jung-kaufwillig-ausgebremst/",
+   "datum": "2026-12-09",
+   "teaser": "Der Traum vom Eigenheim lebt auch in der jungen Generation weiter – doch Wunsch und Wirklichkeit liegen weit auseinander. Hohe Preise, gestiegene Finanzierungskosten und fehlender Wohnraum erschweren laut unserer ING-Verbraucherumfrage den Weg in die eigenen vier Wände.",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "BFW Bundesverband",
+   "titel": "Bundesregierung beschließt Wohnungslosenbericht 2026",
+   "link": "https://www.bfw-bund.de/bundesregierung-beschliesst-wohnungslosenbericht-2026/",
+   "datum": "2026-12-09",
+   "teaser": "Bericht gibt Auskunft über die Anzahl der in Deutschland wohnungslosen Menschen.",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "BFW Bundesverband",
+   "titel": "Expertengruppe Mietrecht- Stand und Ausblick",
+   "link": "https://www.bfw-bund.de/expertengruppe-mietrecht-stand-und-ausblick/",
+   "datum": "2026-12-09",
+   "teaser": "Die Expertengruppe Mietrecht im BMJV war durch den Koalitionsvertrag gesetzt. Der BFW hat sich im Austausch mit Vertretern der Vermieter und Mieter sowie Wissenschaft und Richter aktiv eingebracht, um zusätzliche mietrechtliche Belastungen für Investitionen in Neubau und Bestand zu verhindern.",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Tagesschau Wirtschaft",
+   "titel": "Kampf gegen Inflation: Fed hebt Leitzins an",
+   "link": "https://www.tagesschau.de/wirtschaft/weltwirtschaft/fed-zinserhoehung-100.html",
+   "datum": "2026-12-09",
+   "teaser": "Ein Abschwächen der Teuerungsrate ist in den USA nicht in Sicht. Die US-Notenbank versucht gegenzusteuern - und hebt den Leitzins zum zweiten Mal in diesem Jahr an. US-Präsident Trump hatte dagegen zuvor erneut eine Zinssenkung gefordert.",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "IW Köln, Immobilienmärkte",
+   "titel": "Energiekostenbelastung und Energiearmut im Mikrodatenvergleich",
+   "link": "https://www.iwkoeln.de/studien/ralph-henger-jan-buechel-maximilian-stockhausen-energiekostenbelastung-und-energiearmut-im-mikrodatenvergleich.html?utm_source=rss",
+   "datum": "2026-12-08",
+   "teaser": "Der Energiepreisschock der Jahre 2022 und 2023 hat die finanzielle Belastung privater Haushalte durch Strom und Wärme deutlich erhöht. Auch nach dem Rückgang von den Krisenspitzen liegt das Preisniveau weiterhin erheblich über dem Vorkrisenniveau.",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "GdW",
+   "titel": "EEG und Netzpaket noch diese Woche beschließen – damit Solarstrom bei Mietern ankommt",
+   "link": "https://www.gdw.de/pressecenter/pressemeldungen/eeg-und-netzpaket-noch-diese-woche-beschliessen-damit-solarstrom-bei-mietern-ankommt/",
+   "datum": "2026-12-08",
+   "teaser": "Berlin – Wer zur Miete wohnt, soll von günstigem Solarstrom vom eigenen Hausdach profitieren können. Dafür brauchen Wohnungsunternehmen zum Jahreswechsel Klarheit, unter welchen Bedingungen sie neue Solaranlagen betreiben und ans Netz anschließen können. Der Spitzenverband der Wohnungswirtschaft GdW appelliert an den Bundestag, die Novelle des Erneuerbare-Energien-Gesetzes (EEG 2027) und das Netza",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "GdW",
+   "titel": "Wohnungswirtschaft zum BauGB-Upgrade: Überholspur für den Wohnungsbau konsequent öffnen",
+   "link": "https://www.gdw.de/pressecenter/pressemeldungen/wohnungswirtschaft-zum-baugb-upgrade-ueberholspur-fuer-den-wohnungsbau-konsequent-oeffnen/",
+   "datum": "2026-12-08",
+   "teaser": "Berlin – Mehr Tempo beim Wohnungsbau, weniger bürokratische Hürden und ein stärkeres Gewicht für die Schaffung von bezahlbarem Wohnraum: Mit der Novelle des Baugesetzbuches (BauGB), die am Donnerstag im Deutschen Bundestag verabschiedet werden soll, greift die Politik zentrale Forderungen der sozial orientierten Wohnungswirtschaft auf. Der GdW begrüßt insbesondere den bundesweiten Abwägungsvorrang",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "GdW",
+   "titel": "GdW Stellungnahme – StN Affordable Housing Act",
+   "link": "https://www.gdw.de/downloads/stellungnahmen/gdw-stellungnahme-stn-affordable-housing-act/",
+   "datum": "2026-12-08",
+   "teaser": "GdW Stellungnahme als PDF downloaden \n Der Beitrag  GdW Stellungnahme – StN Affordable Housing Act  erschien zuerst auf  Die Wohnungswirtschaft Deutschland .",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "ImmoScout24",
+   "titel": "Was Deutschlands meistgesuchte Eigentumswohnungen kosten",
+   "link": "https://www.presseportal.de/pm/31321/6405672",
+   "datum": "2026-12-08",
+   "teaser": "ImmoScout24: Berlin (ots) - Die Eigentumswohnungen mit besonders vielen Kontaktanfragen auf ImmoScout24 sind im Schnitt kleiner und günstiger als das durchschnittliche Angebot. Bundesweit liegt der Preisabstand bei rund 10 Prozent, in den acht Metropolen bei ...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "Gesetz zur Änderung der Bauordnung: Bayern erleichtert den Umbau zu Wohnraum",
+   "link": "https://www.haufe.de/immobilien/wirtschaft-politik/bayern-reform-der-bauordnung_84342_518106.html",
+   "datum": "2026-12-08",
+   "teaser": "Die reformierte Bayerische Bauordnung erleichtert den Umbau zu Wohnraum massiv. Bestehende Bauteile bleiben, wie sie sind, neue Brandschutznachweise und Stellplatzpflicht entfallen. Die Neuerungen im Überblick.  Mehr zum Thema 'Baugenehmigung'...   Mehr zum Thema 'Wohnungsbau'...   Mehr zum Thema 'Gesetzgebung'...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "Facility und Property Management: Die Grenzen verschwimmen",
+   "link": "https://www.haufe.de/immobilien/verwaltung/property-und-facility-management-die-grenzen-verschwimmen_258_705052.html",
+   "datum": "2026-12-08",
+   "teaser": "Die Anforderungen an den Immobilienbetrieb steigen. Digitalisierung, Kostendruck und ESG-Vorgaben verlangen eine engere Zusammenarbeit zwischen Property und Facility Management. Denn die klassische Aufgabenteilung stößt zunehmend an ihre Grenzen. Doch wieviel Integration ist sinnvoll?\n\n   Mehr zum Thema 'Facility Management'...   Mehr zum Thema 'Property Management'...   Mehr zum Thema 'ESG (Envir",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "BFW Bundesverband",
+   "titel": "Lage schützt nicht vor Preisschwankungen",
+   "link": "https://www.bfw-bund.de/lage-schuetzt-nicht-vor-preisschwankungen/",
+   "datum": "2026-12-08",
+   "teaser": "Wer Wohnimmobilien als Kapitalanlage hält, kann sein Risiko durch Streuung senken. Allerdings kaum über verschiedene Lagen innerhalb einer Stadt. Die Preise in den Vierteln derselben Stadt steigen und fallen weitgehend gemeinsam. Das zeigt eine neue Auswertung des German Real Estate Index (GREIX) für 93 Stadtviertel in zwölf deutschen Städten seit 1995. Innerhalb keiner Stadt ließ sich das Risiko ",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "IVD Immobilienverband",
+   "titel": "Liegenschaftszinssätze, Gesamtnutzungsdauer und Bewirtschaftungskosten",
+   "link": "https://ivd.net/bundesverband/liegenschaftszinssaetze-gesamtnutzungsdauer-und-bewirtschaftungskosten/",
+   "datum": "2026-12-08",
+   "teaser": "Das Fachreferat Sachverständige des IVD-Bundesverbandes veröffentlicht seit 2000 die Spanne der Liegenschaftszinssätze, Gesamtnutzungsdauern und Bewirtschaftungskosten, die immer dann eine Orientierungshilfe sind, wenn keine qualifizierteren Daten vorhanden sind bzw. durch die örtlichen Gutachterausschüsse bekannt gegeben werden. \n Der Beitrag  Liegenschaftszinssätze, Gesamtnutzungsdauer und Bewir",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "IW Köln",
+   "titel": "IW-Konjunkturprognose: 2027 nur noch ein Prozent Wachstum",
+   "link": "https://www.iwkoeln.de/presse/pressemitteilungen/michael-groemling-iw-konjunkturprognose-2027-nur-noch-ein-prozent-wachstum.html?utm_source=rss",
+   "datum": "2026-12-05",
+   "teaser": "Die deutsche Wirtschaft wächst 2027 um ein Prozent – vor allem getragen vom Staat. Die Inflation liegt im kommenden Jahr bei drei Prozent. Das sagt die Konjunkturprognose des Instituts der deutschen Wirtschaft (IW) voraus.",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "IW Köln, Immobilienmärkte",
+   "titel": "Wirtschaftspolitische Einordnung und Bewertung der neuen Eigenheimrente",
+   "link": "https://www.iwkoeln.de/studien/michael-voigtlaender-pekka-sagner-wirtschaftspolitische-einordnung-und-bewertung-der-neuen-eigenheimrente.html?utm_source=rss",
+   "datum": "2026-12-04",
+   "teaser": "Die Reform der privaten Altersvorsorge soll die bisher bestehende Förderung vereinfachen, stärker auf den Kapitalmarkt ausrichten und den Vermögensaufbau im Alter verbessern. Das neue Altersvorsorgedepot soll ab 2027 für Neuverträge angeboten werden.",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "GdW",
+   "titel": "Wohnungswirtschaftliche Daten und Trends 2026/2027",
+   "link": "https://www.gdw.de/downloads/publikationen/wohnungswirtschaftliche-daten-und-trends-2026-2027/",
+   "datum": "2026-12-04",
+   "teaser": "Zwischen Anfang 2000 und Mitte 2026 ist die Bestandsmiete um 44 % gestiegen – langsamer als jede andere Komponente der Wohnkosten, langsamer als das allgemeine Preisniveau (plus 66 %) und weniger als halb so schnell wie die Verdienste (plus 91 %). Kaufkraftbereinigt ist Miete im Bestand sogar günstiger geworden: Gemessen am Verbraucherpreisindex sanken die Nettokaltmieten damit in gut 25 Jahren um",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "Verkehrssicherungspflicht : Glatteis: Wer räumt – und wer für Unfälle haftet",
+   "link": "https://www.haufe.de/immobilien/verwaltung/verkehrssicherungspflicht-bei-eis-und-schnee_258_212208.html",
+   "datum": "2026-12-04",
+   "teaser": "Die Verkehrssicherungspflicht bei Eis und Schnee trifft Eigentümer, Vermieter und Mieter. Wer räumen muss, wann gehaftet wird und wie sich Schadensersatzforderungen abwehren lassen.  Mehr zum Thema 'Hausordnung'...   Mehr zum Thema 'Verkehrssicherungspflicht'...",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "3 Fragen an Cornelia Lutz: Bauen trifft Bewirtschaften",
+   "link": "https://www.haufe.de/immobilien/wirtschaft-politik/bau-2027-und-die-immobilienbranche-3-fragen-an-cornelia-lutz_84342_704912.html",
+   "datum": "2026-12-04",
+   "teaser": "Die Zukunft des Gebäudebestands, energetische Sanierung und neue Bauweisen verbinden Bau- und Immobilienwirtschaft enger denn je. Die BAU 2027 will dafür Impulse und Austausch bieten. 3 Fragen an Cornelia Lutz, Senior Director Exhibition bei der Messe München und Projektleiterin der BAU.  Mehr zum Thema 'Bauwirtschaft'...   Mehr zum Thema 'Immobilienwirtschaft'...   Mehr zum Thema 'Messe'...   Meh",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "ifo Institut",
+   "titel": "Stimmung in der Autoindustrie hat sich verschlechtert",
+   "link": "https://www.ifo.de/pressemitteilung/2026-12-03/stimmung-der-autoindustrie-hat-sich-verschlechtert",
+   "datum": "2026-12-03",
+   "teaser": "Der Geschäftsklimaindex in der Automobilindustrie hat sich verschlechtert. Der Saldo fiel im November auf -12,0 Punkte, nach -4,1* Punkten im Oktober. Die Unternehmen bewerteten ihre Geschäftslage schlechter als im Vormonat. Vor allem sehen sie den kommenden Monaten pessimistischer entgegen. „In der Autoindustrie setzt sich der Zick-Zack-Kurs fort, allerdings ist die Entwicklung nicht mehr ganz so",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "Wohnimmobilien als Kapitalanlage: Wer nur eine Stadt bespielt, riskiert zu viel",
+   "link": "https://www.haufe.de/immobilien/investment/immobilieninvestment-weniger-ertragsrisiko-in-top-staedten_256_507684.html",
+   "datum": "2026-12-03",
+   "teaser": "Wer Anlagen in Wohnimmobilien nur innerhalb einer Stadt streut, schützt sein Kapital kaum. Erst wer Stadtgrenzen überwindet, diversifiziert wirklich – bei gleicher Rendite, wie die neue GREIX-Protfolioanalyse zeigt.  Mehr zum Thema 'Miete'...   Mehr zum Thema 'Studie'...   Mehr zum Thema 'Rendite'...   Mehr zum Thema 'Investment'...   Mehr zum Thema 'Immobilienpreis'...   Mehr zum Thema 'Wohnimmob",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "Mietrecht: Schimmel, Parkett, Wasserschaden: Obhutspflicht des Mieters",
+   "link": "https://www.haufe.de/immobilien/wohnungswirtschaft/wohnungswirtschaft-urteile-zur-obhutspflicht-des-mieters_260_601438.html",
+   "datum": "2026-12-03",
+   "teaser": "Schimmel an der Wand, Kratzer im Parkett, Rohrbruch bei Frost – Mieter haften für Schäden in der Wohnung, wenn sie ihre Obhutspflicht verletzen. Wann Vermieter Schadensersatz bekommen und wo die Grenzen der Mieterpflicht liegen. Urteile im Überblick.  Mehr zum Thema 'Mietrecht'...   Mehr zum Thema 'Wohnungswirtschaft'...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "DIW fordert Kurswechsel bei der Förderung: Energetische Sanierung: Vermieter zögern, Heizkosten steigen",
+   "link": "https://www.haufe.de/immobilien/entwicklung-vermarktung/marktanalysen/hauseigentuemer-investieren-in-energetische-sanierung_84324_298358.html",
+   "datum": "2026-12-03",
+   "teaser": "Die Heizkosten sind seit 2021 um 56 Prozent gestiegen – für Vermieter wächst der Druck zur energetischen Sanierung. Eine aktuelle Studie zeigt, welche Gebäude zuerst modernisiert werden müssen und warum die aktuelle Förderung nicht ausreicht.  Mehr zum Thema 'Klimaschutz'...   Mehr zum Thema 'Energieeffizienz'...   Mehr zum Thema 'Wohnimmobilien'...   Mehr zum Thema 'Gebäudesanierung'...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "Immobilienverwaltung: Mietkaution: EU-Geldwäscheregeln gefährden Sammelkonten",
+   "link": "https://www.haufe.de/immobilien/verwaltung/eu-geldwaescherichtlinie-verwalter-und-mietkautionskonto_258_704632.html",
+   "datum": "2026-12-03",
+   "teaser": "Die EU verschärft die Regeln zur Geldwäschebekämpfung. Immobilienverwaltern droht dadurch erheblicher Mehraufwand bei der Verwaltung von Mietkautionen. Verbände befürchten, dass Banken ihr Kontenangebot einschränken könnten.  Mehr zum Thema 'Mietkaution'...   Mehr zum Thema 'Geldwäsche'...   Mehr zum Thema 'Vermieter'...   Mehr zum Thema 'Wohnungsunternehmen'...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "DIW Berlin",
+   "titel": "Wärmemonitor 2025: Angesichts weiterhin hoher Heizkosten mehr energetische Gebäudesanierung nötig",
+   "link": "https://www.diw.de/de/diw_01.c.1027486.de/waermemonitor_2025__angesichts_weiterhin_hoher_heizkosten_mehr_energetische_gebaeudesanierung_noetig.html",
+   "datum": "2026-12-02",
+   "teaser": "Haushalte in Deutschland heizten 2025 laut Daten des Immobiliendienstleisters ista SE wegen des kälteren Winters mehr als 2024 – Temperaturbereinigter Heizenergiebedarf aber weiter gesunken – Preise für Heizenergie auf hohem Niveau stabil – CO2-Emissionen im Gebäudesektor leicht gestiegen – „Worst ...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "IW Köln, Immobilienmärkte",
+   "titel": "Zentrale Ergebnisse aus dem Ariadne Wärme- & Wohnen-Panel 2026",
+   "link": "https://www.iwkoeln.de/studien/jan-buechel-ralph-henger-christian-oberst-zentrale-ergebnisse-aus-dem-ariadne-waerme-wohnen-panel-2026.html?utm_source=rss",
+   "datum": "2026-12-02",
+   "teaser": "Das Jahr 2026 markiert einen erneuten Einschnitt für die Wärmewende im Wohngebäudebestand. Mit dem Inkrafttreten des Gebäudemodernisierungsgesetzes (GModG) am 29. Juli 2026 wurde das bisherige Gebäudeenergiegesetz (GEG) abgelöst.",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "GdW",
+   "titel": "Wohnungswirtschaft begrüßt Durchbruch beim Gebäudetyp E – abrupter Förderstopp bei EH55-Plus gefährdet aber den bezahlbaren Wohnungsbau",
+   "link": "https://www.gdw.de/pressecenter/pressemeldungen/wohnungswirtschaft-begruesst-durchbruch-beim-gebaeudetyp-e-abrupter-foerderstopp-bei-eh55-plus-gefaehrdet-aber-den-bezahlbaren-wohnungsbau/",
+   "datum": "2026-12-02",
+   "teaser": "vom GdW geforderte mietrechtliche Absicherung des einfachen Bauens kommt verlässliche Neubauförderung notwendig Berlin – Der Spitzenverband der Wohnungswirtschaft GdW begrüßt die Änderungen am Gesetzentwurf zum Gebäudetyp E ausdrücklich. Vor allem die geplante Absicherung im Mietrecht ist ein Durchbruch für den bezahlbaren Mietwohnungsbau. Scharfe Kritik übt der GdW dagegen am vorzeitigen Ende der",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "immowelt",
+   "titel": "Die exklusivsten Immobilien 2026: 33 Millionen für eine Seeufer-Villa in Starnberg, 11,3 Millionen für ein Penthouse in München",
+   "link": "https://www.presseportal.de/pm/24964/6401958",
+   "datum": "2026-12-02",
+   "teaser": "immowelt: Nürnberg (ots) - Ein Ranking der 10 teuersten Häuser und der 10 hochpreisigsten Wohnungen, die 2026 auf immowelt.de zum Kauf angeboten wurden, zeigt: - Spitzenreiter bei den Häusern: 33 Millionen Euro für eine Villa direkt am Ufer des ...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "Keine Verlängerung geplant: EH55-Plus ausgeschöpft – Neubauprogramme laufen weiter",
+   "link": "https://www.haufe.de/immobilien/wirtschaft-politik/neubaustandard-eh40_84342_605890.html",
+   "datum": "2026-12-02",
+   "teaser": "Die EH55-Plus-Förderung ist ausgeschöpft. Neue Anträge sind seit 1.12.2026 nicht mehr möglich. 65.000 Wohneinheiten wurden bezuschusst. Welche KfW-Programme für Bauherren weiterlaufen.  Mehr zum Thema 'Neubau'...   Mehr zum Thema 'Förderung'...   Mehr zum Thema 'Wohnungsbau'...",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "KI-gestützte Dokumentenanalyse: Wie KI das Facility Management in Wohnungsunternehmen ändert",
+   "link": "https://www.haufe.de/immobilien/wohnungswirtschaft/wie-ki-das-facility-management-in-wohnungsunternehmen-aendert_260_704562.html",
+   "datum": "2026-12-02",
+   "teaser": "Wartungsberichte als PDF, Prüfprotokolle per E-Mail, Verträge in der Ablage: Die meisten Wohnungsunternehmen haben ihre technischen Unterlagen. Sie können sie nur nicht auswerten. KI-gestützte Dokumentenanalyse im Facility Management ändert das.  Mehr zum Thema 'Wohnungswirtschaft'...   Mehr zum Thema 'Immobilienwirtschaft'...   Mehr zum Thema 'Digitalisierung'...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Sprengnetter",
+   "titel": "Neu im Valuation Hub: Maps & Report jetzt in einer Lösung",
+   "link": "https://www.sprengnetter.de/2026/12/02/neu-im-valuation-hub-maps-report-jetzt-in-einer-loesung/",
+   "datum": "2026-12-02",
+   "teaser": "Bewerten, analysieren und überzeugend präsentieren – alles an einem Ort. Der Valuation Hub wird noch vielseitiger: Mit der Integration von Maps und Report bündelt Sprengnetter wichtige Werkzeuge für die Immobilienbewertung und Kundenberatung in einer zentralen Anwendung. Für Immobilienmakler bedeutet das: weniger Wechsel zwischen einzelnen Anwendungen, mehr Möglichkeiten für fundierte Eigentümerge",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "IVD Immobilienverband",
+   "titel": "IVD-Service „Sicher durch den Winter“: Was Eigentümer und Mieter bei Schnee und Glätte beachten müssen",
+   "link": "https://ivd.net/bundesverband/ivd-service-sicher-durch-den-winter-was-eigentuemer-und-mieter-bei-schnee-und-glaette-beachten-muessen/",
+   "datum": "2026-12-02",
+   "teaser": "Mit dem Winter beginnt wieder die Pflicht, Gehwege, Zugänge und Zufahrten sicher zu halten. Der IVD beantwortet die wichtigsten Fragen zu Räum- und Streupflicht, Streumitteln, Haftung und Dachlawinen. \n Der Beitrag  IVD-Service „Sicher durch den Winter“: Was Eigentümer und Mieter bei Schnee und Glätte beachten müssen  erschien zuerst auf  IVD .",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "Makler: Unistädte: Wo Käufer günstig investieren können",
+   "link": "https://www.haufe.de/immobilien/entwicklung-vermarktung/marktanalysen/studie-zinswende-eingeleitet-kaufpreisverfall-unwahrscheinlich_84324_450304.html",
+   "datum": "2026-12-01",
+   "teaser": "In 26 von 46 kleineren deutschen Universitätsstädten liegt der Kaufpreisfaktor noch unter 25 Jahresnettokaltmieten. Chemnitz führt das Ranking an, Potsdam bildet das Schlusslicht. Das zeigt eine Analyse des Maklers Von Poll Immobilien.  Mehr zum Thema 'Rendite'...   Mehr zum Thema 'Vermietung'...   Mehr zum Thema 'Immobilienpreis'...   Mehr zum Thema 'Eigentumswohnung'...   Mehr zum Thema 'Vermiet",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Sprengnetter",
+   "titel": "Oktober-Analyse: Einfamilienhauspreise leicht unter Vorjahresniveau",
+   "link": "https://www.sprengnetter.de/2026/12/01/oktober-analyse-einfamilienhauspreise-leicht-unter-vorjahresniveau/",
+   "datum": "2026-12-01",
+   "teaser": "Einfamilienhäuser liegen bundesweit erstmals seit Juli 2024 wieder leicht unter dem Vorjahresniveau (−0,2 %). Eigentumswohnungen verzeichnen noch ein Plus von +0,3 %.  Im Monatsvergleich setzt sich die Seitwärtsbewegung fort: Einfamilienhäuser +0,1 %, Eigentumswohnungen 0,0 %.  In vielen der betrachteten Großstädte fallen die Jahresveränderungen schwächer aus als im Bundesdurchschnitt. Stuttgart v",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Sprengnetter",
+   "titel": "Mindestkapitalisierungszinsätze weiterhin unverändert",
+   "link": "https://www.sprengnetter.de/2026/12/01/mindestkapitalisierungszinsaetze-weiterhin-unveraendert/",
+   "datum": "2026-12-01",
+   "teaser": "Mindestkapitalisierungszinssätze der Beleihungswertermittlung bleiben 2027 unverändert Zum 1. Januar 2027 gelten für Immobilien in Deutschland weiterhin die seit 2024 maßgeblichen Mindestkapitalisierungszinssätze von 5,5 % für wohnwirtschaftliche und 6,5 % für gewerbliche Nutzung, jeweils zuzüglich etwaiger für einzelne Nutzungsarten zu berücksichtigender Aufschläge. Die seit dem 1. Januar 2024 ge",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "ifo Institut",
+   "titel": "ifo Geschäftsklima Ostdeutschland sinkt leicht (November 2026)",
+   "link": "https://www.ifo.de/pressemitteilung/2026-11-30/ifo-geschaeftsklima-ostdeutschland-sinkt-leicht-november-2026",
+   "datum": "2026-11-30",
+   "teaser": "Der ifo Geschäftsklimaindex Ostdeutschland sank im November etwas gegenüber dem Vormonat. Das Stimmungsbarometer für die regionale Wirtschaft Ostdeutschlands verschlechterte sich von 92,2 Punkten im Oktober auf 91,5 Punkte im November. Die befragten ostdeutschen Unternehmen beurteilten die aktuelle Geschäftslage geringfügig schlechter als im Oktober und zeigten sich leicht pessimistischer zum zukü",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "ifo Institut",
+   "titel": "Höhere Energiekosten treiben Verbraucherpreise weiterhin",
+   "link": "https://www.ifo.de/pressemitteilung/2026-11-30/hoehere-energiekosten-treiben-verbraucherpreise-weiterhin",
+   "datum": "2026-11-30",
+   "teaser": "Im November planten insgesamt etwas mehr Unternehmen, ihre Preise zu erhöhen. Die ifo Preiserwartungen stiegen leicht auf 27,0 Punkte, von 26,0* im Oktober 2026. „Die Unternehmen geben die gestiegenen Energiepreise zunehmend an ihre Kunden weiter. Die Preise für Rohöl und Erdgas stiegen im Oktober auf den höchsten Stand seit 2022, die Strompreise folgten im November“, sagt ifo-Forscherin Tiphaine ",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "Immobilienverwaltung: Kernaufgabe: Bestand nachhaltig betreiben",
+   "link": "https://www.haufe.de/immobilien/verwaltung/immobilienverwaltung-bestand-nachhaltig-betreiben_258_704500.html",
+   "datum": "2026-11-30",
+   "teaser": "Gesetzgebung, steigende Energiekosten und ESG-Kriterien stellen Immobilienverwalter vor neue Aufgaben. Geld und Fachkräfte bleiben knappe Ressourcen. Doch gute Daten und zukunftsfähige Technologien zeigen, wo der Hebel ansetzt.\n   Mehr zum Thema 'Immobilienverwalter'...   Mehr zum Thema 'Hausverwalter'...   Mehr zum Thema 'Sanierung'...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "Studie \"Umnutzung 2.0\": 153.000 Wohnungen stecken in Büros und Malls",
+   "link": "https://www.haufe.de/immobilien/investment/zukunft-der-innenstaedte_256_576100.html",
+   "datum": "2026-11-30",
+   "teaser": "Leere Büros und verwaiste Shopping-Center könnten laut Berlin Hyp und Bulwiengesa mehr als 153.000 neue Wohnungen liefern – wenn Wirtschaftlichkeit, Recht und Lage stimmen.  Mehr zum Thema 'Umnutzung'...   Mehr zum Thema 'Wohnimmobilien'...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Haufe Immobilien",
+   "titel": "Investment mit Potenzial: Deutschland treibt Europas Nachfrage nach Rüstungsflächen",
+   "link": "https://www.haufe.de/immobilien/investment/investment-mit-data-intelligence-lohnende-immobilien-finden_256_414282.html",
+   "datum": "2026-11-30",
+   "teaser": "Europas Rüstungsausgaben steigen strukturell – und erzeugen bis zum Jahr 2031 bis zu 15,2 Millionen Quadratmeter neuen Flächenbedarf, wie eine Studie zeigt. Deutschland führt, Polen holt auf. Wie sich Investoren und Entwickler jetzt positionieren sollten.\n\n   Mehr zum Thema 'Investment'...   Mehr zum Thema 'Immobilienkauf'...",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "GdW",
+   "titel": "Anwendungsleitfaden zur branchenspezifischen Ergänzung des freiwilligen Nachhaltigkeitsberichtsstandards – VS (Voluntary Standard)",
+   "link": "https://www.gdw.de/downloads/publikationen/anwendungsleitfaden-zur-branchenspezifischen-ergaenzung-des-freiwilligen-nachhaltigkeitsberichtsstandards-vs-voluntary-standard/",
+   "datum": "2026-11-27",
+   "teaser": "Der GdW hat, in Anlehnung an die branchenspezifische Ergänzung des DNK für die Wohnungswirtschaft, mit diesem Leitfaden eine branchenspezifische Ergänzung zum VS erarbeitet, die den Leitfaden zum VSME aus September 2025 ersetzt. Der Leitfaden stellt die für die soziale Wohnungswirtschaft relevanten Themen für die Nachhaltigkeitsberichterstattung nach VS bereit und gibt Empfehlungen und Beispiele z",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "GdW",
+   "titel": "Bundesbaugesellschaft: Deutschland braucht mehr Wohnungen, nicht mehr Verwaltungsstrukturen",
+   "link": "https://www.gdw.de/pressecenter/pressemeldungen/bundesbaugesellschaft-deutschland-braucht-mehr-wohnungen-nicht-mehr-verwaltungsstrukturen/",
+   "datum": "2026-11-27",
+   "teaser": "Wohnungswirtschaft fordert, die Finanzierungskraft des Bundes mit der Baukompetenz bestehender Wohnungsunternehmen zu verbinden Berlin – Während der Bund über 900 Millionen Euro für eine eigene Wohnungsbaugesellschaft bis 2029 bereitstellen will, droht allein bei den sozial orientierten Wohnungsunternehmen in Deutschland in diesem Jahr ein Einbruch der Neubauinvestitionen um 2,1 Milliarden Euro. D",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "GdW",
+   "titel": "Steigende Gaspreise: Wie Wohnungsunternehmen und Mieter Energie sparen können",
+   "link": "https://www.gdw.de/pressecenter/pressemeldungen/steigende-gaspreise-wie-wohnungsunternehmen-und-mieter-energie-sparen-koennen/",
+   "datum": "2026-11-26",
+   "teaser": "Heizungscheck im Mietshaus: Heizkurve, Laufzeiten und Warmwasserbereitung prüfen Energiespartipps für Mieter: Räume gezielt heizen und wirksam lüften Berlin – Zum 1. Januar wollen 361 regionale Energieversorger ihre Gaspreise in der Grundversorgung anheben, im Schnitt um rund 14 Prozent. Der Spitzenverband der Wohnungswirtschaft GdW ruft seine Mitglieder auf, die Heizungen in ihren gasversorgten H",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "ImmoScout24",
+   "titel": "Hier haben die meisten Einfamilienhäuser Photovoltaik und Wärmepumpe",
+   "link": "https://www.presseportal.de/pm/31321/6398147",
+   "datum": "2026-11-26",
+   "teaser": "ImmoScout24:  Photovoltaik im Süden, Wärmepumpen im Osten Wo Einfamilienhäuser besonders häufig damit ausgestattet sind Eine aktuelle ImmoScout24-Analyse zeigt, in welchen Landkreisen Einfamilienhäuser besonders häufig mit Photovoltaikanlagen oder ...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "immowelt",
+   "titel": "Von 800 bis 18.000 Euro pro Quadratmeter: Das sind die günstigsten und teuersten Straßen Deutschlands",
+   "link": "https://www.presseportal.de/pm/24964/6397431",
+   "datum": "2026-11-25",
+   "teaser": "immowelt: Nürnberg (ots) - Eine immowelt Analyse der durchschnittlichen Angebotspreise von Wohnimmobilien in den Straßen der 15 größten deutschen Städte zeigt: - Bis zu 18.000 Euro pro Quadratmeter in München: Selbst in der günstigsten Straße der ...",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "IVD Immobilienverband",
+   "titel": "Umfrage: Mehr als 90 Prozent der Wohnungsunternehmen beklagen große Verzögerungen bei Nachlass- und Räumungsverfahren",
+   "link": "https://ivd.net/ivd-nord/umfrage-mehr-als-90-prozent-der-wohnungsunternehmen-beklagen-grosse-verzoegerungen-bei-nachlass-und-raeumungsverfahren/",
+   "datum": "2026-11-25",
+   "teaser": "Die Hamburger Wohnungswirtschaft beklagt große Verzögerungen bei Nachlass- und Räumungsverfahren. \n Der Beitrag  Umfrage: Mehr als 90 Prozent der Wohnungsunternehmen beklagen große Verzögerungen bei Nachlass- und Räumungsverfahren  erschien zuerst auf  IVD .",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "ifo Institut",
+   "titel": "ifo Geschäftsklimaindex gestiegen (November 2026)",
+   "link": "https://www.ifo.de/pressemitteilung/2026-11-24/ifo-geschaeftsklimaindex-gestiegen-november-2026",
+   "datum": "2026-11-24",
+   "teaser": "Die Stimmung unter den Unternehmen in Deutschland hat sich verbessert. Der ifo Geschäftsklimaindex stieg im November auf 90,6 Punkte, nach 90,1 im Oktober . Die Unternehmen zeigten sich zufriedener mit den laufenden Geschäften. Auch ihre Erwartungen korrigierten sie nach oben. Die Erholung der deutschen Wirtschaft kommt voran, es fehlt jedoch an Breite.",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "Haus & Grund",
+   "titel": "Reform der Grunderwerbsteuer lässt Eigenheimkäufer außen vor",
+   "link": "https://www.hausundgrund.de/reform-der-grunderwerbsteuer-laesst-eigenheimkaeufer-aussen-vor",
+   "datum": "2026-11-24",
+   "teaser": "Reform der Grunderwerbsteuer lässt Eigenheimkäufer außen vor \nHaus & Grund fordert Steuerbefreiung für Erstkäufer \nBerlin, 24.11.2026 \nDas Bundesfinanzministerium plant eine Reform der Grunderwerbsteuer. Während das Schließen von Steuerschlupflöchern bei Share Deals zu begrüßen ist, kritisiert Haus & Grund Deutschland, dass der Entwurf keine Entlastungen für Erstkäufer vorsieht.  \nDie geplante Aus",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "IVD Immobilienverband",
+   "titel": "Im Dialog mit Dr. Reiner Braun, empirica AG: „Der Wohnungsmarkt friert ein“",
+   "link": "https://ivd.net/bundesverband/im-dialog-mit-dr-reiner-braun-empirica-ag-der-wohnungsmarkt-friert-ein/",
+   "datum": "2026-11-24",
+   "teaser": "Dr. Reiner Braun sieht die Mietpreisbremse kritisch. Im Gespräch erläutert der empirica-Vorstand, welche Folgen die Regulierung für Mieter, Vermieter und Wohnungsangebot hat und was den Markt wieder in Bewegung bringen könnte. \n Der Beitrag  Im Dialog mit Dr. Reiner Braun, empirica AG: „Der Wohnungsmarkt friert ein“  erschien zuerst auf  IVD .",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "ifo Institut",
+   "titel": "Erwerbsbonus statt Kinderzuschlag würde mehr Frauen in Arbeit bringen",
+   "link": "https://www.ifo.de/pressemitteilung/2026-11-23/erwerbsbonus-statt-kinderzuschlag-wuerde-mehr-frauen-arbeit-bringen",
+   "datum": "2026-11-23",
+   "teaser": "Ein Zuschuss des Staates zum Arbeitseinkommen über das Steuersystem könnte vor allem mehr Frauen in Arbeit bringen. Das zeigen Berechnungen des ifo Instituts. Dabei würde der Staat diesen sogenannten Erwerbsbonus automatisch über die Steuern auszahlen. Er wirkt damit wie eine negative Einkommensteuer. Ersetzt der Bonus beispielsweise den Kinderzuschlag, stiege das Arbeitsangebot um rechnerisch run",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "ImmoScout24",
+   "titel": "Wohneigentum als Altersvorsorge: Kaufen ist vielerorts günstiger als Mieten",
+   "link": "https://www.presseportal.de/pm/31321/6395600",
+   "datum": "2026-11-23",
+   "teaser": "ImmoScout24: Berlin (ots) - Nach fünf Jahren liegt die monatliche Belastung beim Kauf - bestehend aus Zinsen, Tilgung und Instandhaltungsrücklage - in jeder zweiten untersuchten Region unter der Kaltmiete. Das zeigt eine Modellrechnung von ImmoScout24 für 418 ...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "IVD Immobilienverband",
+   "titel": "IVD-Nord-Immobilienpreisspiegel",
+   "link": "https://ivd.net/ivd-nord/ivd-nord-immobilienpreisspiegel/",
+   "datum": "2026-11-23",
+   "teaser": "Der IVD-Nord-Preisspiegel liefert aktuelle Marktdaten für rund 105 Orte in Norddeutschland. \n Der Beitrag  IVD-Nord-Immobilienpreisspiegel  erschien zuerst auf  IVD .",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "IW Köln, Immobilienmärkte",
+   "titel": "Wohnungspolitik für die Gen Z: Welche Maßnahmen helfen tatsächlich?",
+   "link": "https://www.iwkoeln.de/studien/michael-voigtlaender-philipp-deschermeier-christian-oberst-pekka-sagner-wohnungspolitik-fuer-die-gen-z-welche-massnahmen-helfen-tatsaechlich.html?utm_source=rss",
+   "datum": "2026-11-21",
+   "teaser": "Die Lage im Wohnungsmarkt in den größten deutschen Städten ist angespannt, insbesondere auch für junge Menschen. Zum einen bleibt der Wohnungsbau seit Jahren hinter der Einwohnerentwicklung zurück und Haushalte bleiben länger in ihren Wohnungen (Lock-In Effekt).",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "GdW",
+   "titel": "FAQ zu den Auswirkungen und Herausforderungen der Richtlinie (EU) 2024/825 (EmpCo-Richtlinie) umgesetzt im Gesetz gegen den unlauteren Wettbewerb (UWG)",
+   "link": "https://www.gdw.de/downloads/faq-zu-den-auswirkungen-und-herausforderungen-der-richtlinie-eu-2024-825-empco-richtlinie-umgesetzt-im-gesetz-gegen-den-unlauteren-wettbewerb-uwg/",
+   "datum": "2026-11-21",
+   "teaser": "Der Beitrag  FAQ zu den Auswirkungen und Herausforderungen der Richtlinie (EU) 2024/825 (EmpCo-Richtlinie) umgesetzt im Gesetz gegen den unlauteren Wettbewerb (UWG)  erschien zuerst auf  Die Wohnungswirtschaft Deutschland .",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "ifo Institut",
+   "titel": "Geschäftsklima im Maschinenbau verbessert",
+   "link": "https://www.ifo.de/pressemitteilung/2026-11-20/geschaeftsklima-im-maschinenbau-verbessert",
+   "datum": "2026-11-20",
+   "teaser": "Das Geschäftsklima im Maschinenbau hat sich im Oktober weiter verbessert. Es stieg auf 7,6 Punkte, nach 4,1 Punkten im September. Erstmals seit dem Winter 2023 bewerteten die Unternehmen ihre aktuelle Geschäftslage mit 1,5 Punkten positiv. Ihre Geschäftserwartungen stiegen deutlich auf 14,0 Punkte, nach 10,7 Punkten im September. „Die gesamtwirtschaftliche Erholung und eine gestiegene Nachfrage ge",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "IW Köln, Immobilienmärkte",
+   "titel": "Über die Hälfte der Immobilienunternehmen kooperiert mit Start-ups",
+   "link": "https://www.iwkoeln.de/studien/ralph-henger-michael-voigtlaender-ueber-die-haelfte-der-immobilienunternehmen-kooperiert-mit-start-ups.html?utm_source=rss",
+   "datum": "2026-11-20",
+   "teaser": "Trotz der angespannten wirtschaftlichen Lage halten viele Immobilienunternehmen ihre F&E-Aktivitäten auf hohem Niveau. Start-ups bleiben dabei wichtige Partner für Innovationen, aber die Nachfrage nach Kooperationen entwickelt sich gemessen an den Potenzialen eher verhalten.",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "ifo Institut",
+   "titel": "Mieten in Deutschland gemessen an der Arbeitszeit kaum teurer geworden",
+   "link": "https://www.ifo.de/pressemitteilung/2026-11-19/mieten-deutschland-gemessen-der-arbeitszeit-kaum-teurer-geworden",
+   "datum": "2026-11-19",
+   "teaser": "Gemessen in Arbeitszeit sind Mieten in Deutschland seit 2004 bundesweit nicht teurer geworden. Für einen Quadratmeter Mietwohnfläche mussten Beschäftigte 2025 im Monat durchschnittlich 23,8 Minuten arbeiten, 2004 waren es mit 24,4 Minuten etwas mehr. Dies zeigt eine neue Berechnung des ifo Instituts und des Hamburgischen WeltWirtschaftsInstituts (HWWI) auf Basis von Daten der bulwiengesa GmbH. „We",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "ImmoScout24",
+   "titel": "ImmoScout24 und IVD schließen strategische Partnerschaft",
+   "link": "https://www.presseportal.de/pm/31321/6393564",
+   "datum": "2026-11-19",
+   "teaser": "ImmoScout24:  Gemeinsam für einen professionellen Immobilienmarkt ImmoScout24 und IVD schließen strategische Partnerschaft ImmoScout24 und der Immobilienverband Deutschland IVD starten eine neue strategische Partnerschaft. Ziel der Kooperation ist es, die ...",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "DIW Berlin",
+   "titel": "Einkommen der Privathaushalte steigen wieder – immer mehr Menschen sparen",
+   "link": "https://www.diw.de/de/diw_01.c.1025503.de/einkommen_der_privathaushalte_steigen_wieder_____immer_mehr_menschen_sparen.html",
+   "datum": "2026-11-18",
+   "teaser": "Reale Haushaltsnettoeinkommen steigen nach hoher Inflation wieder, frühere Verluste aber nicht ausgeglichen – Langfristig sind Einkommen seit 1995 durchschnittlich um fast ein Drittel gewachsen, Ungleichheit ist deutlich gestiegen – Allgemeine Einkommenszufriedenheit hat deutlich zugenommen, immer ...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "vdp Pfandbriefbanken",
+   "titel": "Annett Wünsche erhält HypZert-Award Certification & Valuation",
+   "link": "https://www.pfandbrief.de/annett-wuensche-erhaelt-hypzert-award-certification-valuation/",
+   "datum": "2026-11-18",
+   "teaser": "Im Rahmen der diesjährigen HypZert-Jahrestagung, die gestern und heute in Köln stattfindet und bei der das 30-jährige Jubiläum der HypZert gefeiert wird, wurde Annett Wünsche, Mitglied der vdp-Geschäftsleitung und Bereichsleiterin Immobilienbewertung, eine besondere Ehre zuteil: Ihr wurde der Award Certification & Valuation verliehen. \n The post  Annett Wünsche erhält HypZert-Award Certification &",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "vdp Pfandbriefbanken",
+   "titel": "Immobilienfinanzierung: Neugeschäft mit Plus im Vorjahres- und Minus im Vorquartalsvergleich",
+   "link": "https://www.pfandbrief.de/immobilienfinanzierung-neugeschaeft-mit-plus-im-vorjahres-und-minus-im-vorquartalsvergleich/",
+   "datum": "2026-11-18",
+   "teaser": "vdp-Mitgliedsinstitute vergeben von Januar bis September 2026 Immobiliendarlehen in Höhe von 116,9 Mrd. Euro \n The post  Immobilienfinanzierung: Neugeschäft mit Plus im Vorjahres- und Minus im Vorquartalsvergleich  appeared first on  vdp - Verband Deutscher Pfandbriefbanken .",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Haus & Grund",
+   "titel": "Bezahlbarkeit der Mieten: Gezielte Hilfen statt Regulierungswut",
+   "link": "https://www.hausundgrund.de/bezahlbarkeit-der-mieten-gezielte-hilfen-statt-regulierungswut",
+   "datum": "2026-11-18",
+   "teaser": "Bezahlbarkeit der Mieten: Gezielte Hilfen statt Regulierungswut \nNeue Studie von Haus & Grund zeigt deutliche regionale Unterschiede \nDie Mietkostenbelastung im Bestand ist in Deutschland zwischen 2016 und 2025 weitgehend stabil geblieben. Das zeigt eine aktuelle Studie von Haus & Grund Deutschland zur Bezahlbarkeit der Mieten. Diese betrachtet nicht nur die Entwicklung von Nettokaltmieten, sonder",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "ImmoScout24",
+   "titel": "30.000 Euro Förderung könnten den Traum vom Eigenheim näherbringen",
+   "link": "https://www.presseportal.de/pm/31321/6392714",
+   "datum": "2026-11-18",
+   "teaser": "ImmoScout24:  ImmoScout24-Szenarioanalyse 30.000 Euro Förderung könnten den Traum vom Eigenheim näherbringen Für viele Familien ist das eigene Zuhause ein großer Wunsch. Doch oft entscheiden das vorhandene Eigenkapital und die monatliche Kreditrate ...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "IVD Immobilienverband",
+   "titel": "Papier ist geduldig, Wohnungssuchende sind es nicht",
+   "link": "https://ivd.net/bundesverband/papier-ist-geduldig-wohnungssuchende-sind-es-nicht/",
+   "datum": "2026-11-18",
+   "teaser": "Der IVD bewertet die gestiegenen Baugenehmigungen als positives Signal, sieht aber keine Trendwende im Wohnungsbau. Entscheidend sind fertiggestellte Wohnungen. \n Der Beitrag  Papier ist geduldig, Wohnungssuchende sind es nicht  erschien zuerst auf  IVD .",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "ifo Institut",
+   "titel": "Wohnungsbaukonjunktur bleibt schwach",
+   "link": "https://www.ifo.de/pressemitteilung/2026-11-17/wohnungsbaukonjunktur-bleibt-schwach",
+   "datum": "2026-11-17",
+   "teaser": "Das Geschäftsklima im Wohnungsbau verbesserte sich im Oktober nur leicht auf -24,0 Punkte, nach -24,7 Punkten im September. Zwar blickten die Unternehmen etwas weniger pessimistisch auf die kommenden Monate, bewerteten ihre aktuelle Geschäftslage aber schlechter. „Im Wohnungsbau zeichnet sich weiterhin keine durchgreifende Erholung ab“, sagt Klaus Wohlrabe, Leiter der ifo Umfragen. „Die Erwartunge",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Bundesagentur für Arbeit",
+   "titel": "BA-Haushalt 2027: Hohe Arbeitslosigkeit belastet Finanzen - Einsparungen in der Verwaltung und gezielte Arbeitsförderung / BA-Presseinfo Nr. 45",
+   "link": "https://www.presseportal.de/pm/6776/6390255",
+   "datum": "2026-11-13",
+   "teaser": "Bundesagentur für Arbeit (BA): Nürnberg (ots) - Der Verwaltungsrat der Bundesagentur für Arbeit (BA) hat heute den Beitragshaushalt für 2027 festgestellt. Angesichts der anhaltend hohen Arbeitslosigkeit wird der Haushalt erneut ein Minus ausweisen, das jedoch geringer ...",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "Interhyp",
+   "titel": "Die Bauzinsen sind nach dem Höchststand im Oktober leicht gesunken / Das Interhyp-Bankenpanel erwartet kurzfristig stabile Zinsen, langfristig eher einen Rückgang / Die Immobilienpreise sinken weiter",
+   "link": "https://www.presseportal.de/pm/12620/6389549",
+   "datum": "2026-11-12",
+   "teaser": "INTERHYP AG: München (ots) - Interhyp Zins-Update November: Zinsen bleiben auf hohem Niveau - Preise geben weiter nach Anfang Oktober waren die Bauzinsen auf den höchsten Stand seit 2009 gestiegen, zuletzt sind sie leicht gesunken. Der Zins für Darlehen mit ...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "immowelt",
+   "titel": "VW-Krise: Wohnungspreise rund um Wolfsburg unter Druck - Anstiege im übrigen Norddeutschland",
+   "link": "https://www.presseportal.de/pm/24964/6389035",
+   "datum": "2026-11-12",
+   "teaser": "immowelt: Nürnberg (ots) - Eine immowelt Analyse der Angebotspreise von Bestandswohnungen in 71 Städten und Landkreisen Norddeutschlands zeigt: - Breiter Preisanstieg im Norden: Bestandswohnungen haben sich in 63 von 71 untersuchten Städten und Landkreisen ...",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "ifo Institut",
+   "titel": "Mehr als die Hälfte der Sondervermögen-Schulden führen im ersten Halbjahr 2026 nicht zu zusätzlichen Investitionen",
+   "link": "https://www.ifo.de/pressemitteilung/2026-11-10/sondervermoegen-schulden-ersten-halbjahr-2026-nicht-zusaetzliche-Investitionen",
+   "datum": "2026-11-10",
+   "teaser": "Gemessen am Investitionsniveau vor Einführung des Sondervermögens für Infrastruktur und Klimaneutralität (SVIK) hat mehr als die Hälfte der zusätzlichen Schulden im ersten Halbjahr 2026 nicht zu zusätzlichen Investitionen des Bundes geführt. Das zeigt eine Analyse des ifo Instituts anhand aktueller Zahlen zum Bundeshaushalt. Im ersten Halbjahr hat der Bund über das SVIK 21,6 Milliarden Euro Kredit",
+   "titel_treffer": false
+  },
+  {
+   "quelle": "vdp Pfandbriefbanken",
+   "titel": "Wohnimmobilienpreis-Anstieg verliert an Dynamik",
+   "link": "https://www.pfandbrief.de/wohnimmobilienpreis-anstieg-verliert-an-dynamik/",
+   "datum": "2026-11-10",
+   "teaser": "- vdp-Immobilienpreisindex zeigt im Jahres- und Quartalsvergleich insgesamt eine Seitwärtsbewegung \n- Preisentwicklung von Wohn- und Büroimmobilien driftet weiter auseinander \n The post  Wohnimmobilienpreis-Anstieg verliert an Dynamik  appeared first on  vdp - Verband Deutscher Pfandbriefbanken .",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "Europace",
+   "titel": "EPX 10/26: Wohnungspreise lassen aufhorchen – während  Neubau- und Bestandshäuser zulegen",
+   "link": "https://europace.de/epx-10-26-wohnungspreise-lassen-aufhorchen-waehrend-neubau-und-bestandshaeuser-zulegen/",
+   "datum": "2026-11-10",
+   "teaser": "Berlin, 10. November 2026 – Die Preise für Eigentumswohnungen sinken im Oktober zum zweiten Mal in Folge, die Angebotspreise für Wohnungen liegen erstmals seit zwei Jahren unter dem Vorjahreswert. Neue sowie bestehende Ein- und Zweifamilienhäuser legen dagegen leicht zu. Der Europace Hauspreisindex (EPX) bleibt insgesamt nahezu unverändert.   Der Gesamtindex  [...]",
+   "titel_treffer": true
+  },
+  {
+   "quelle": "IW Köln",
+   "titel": "GRW-Regionalförderung: Neues Frühwarnsystem für alle deutschen Regionen",
+   "link": "https://www.iwkoeln.de/presse/pressemitteilungen/hanno-kempermann-grw-regionalfoerderung-neues-fruehwarnsystem-fuer-alle-deutschen-regionen.html?utm_source=rss",
+   "datum": "2026-11-06",
+   "teaser": "Die Gemeinschaftsaufgabe Verbesserung der regionalen Wirtschaftsstruktur (GRW) dient dazu, strukturschwache Regionen gezielt zu unterstützen. Allein 2026 stehen hierfür 1,3 Mrd. Euro zur Verfügung. In den letzten Jahren wurden grundlegende Weiterentwicklungen angestoßen, die nun auch in der anstehenden Abgrenzung für der GRW-Gebiete für den Zeitraum von 2028-2034 wirksam werden sollen. Eine Studie",
+   "titel_treffer": false
+  }
+ ]
+}
