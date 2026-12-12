@@ -100,8 +100,8 @@ for c, s in S.items():
     r['spread'] = (s['alt'] - s['altsan']) if ok else None
     r['abschlag'] = (s['altsan'] / s['alt'] - 1) * 100 if ok else None
     r['dyn'] = s['neu30'] / s['n'] * 100 if s.get('neu30') is not None and s['n'] else None
-    r['gap'] = s['rend'] - bz
-    r['spread_eur'] = s['rend'] - F['euribor']['m12']          # Bruttorendite minus 12-Monats-Euribor (Prozentpunkte)
+    r['gap'] = s['rend'] - bz if s.get('rend') is not None else None
+    r['spread_eur'] = s['rend'] - F['euribor']['m12'] if s.get('rend') is not None else None          # Bruttorendite minus 12-Monats-Euribor (Prozentpunkte)
     r['unter_pct'] = (s['unter_n'] / s['unter_basis'] * 100) if s.get('unter_basis') and s['unter_basis'] > 0 and s.get('unter_n', -1) >= 0 else None
     r['leist_qm'] = darl_med / s['qm']
     rows.append(r)
@@ -118,16 +118,19 @@ if _alle:
 LEV_NEU = bool(PREV) and any(PREV.get(c) != s for c, s in S.items())   # False: Leverage-Daten unverändert aus Vorausgabe
 if not LEV_NEU:
     PREV = None
-LEV_ABRUF = '07.11.2026'   # Abrufdatum der Leverage-Daten im Snapshot
+LEV_ABRUF = '12.12.2026'   # Abrufdatum der Leverage-Daten im Snapshot
 for r in rows:
     v = (PREV or {}).get(r['c'])
-    r['d_qm'] = (r['qm'] / v['qm'] - 1) * 100 if v and v.get('qm') else None
+    r['d_qm'] = (r['qm'] / v['qm'] - 1) * 100 if v and v.get('qm') and v.get('r') == r['r'] else None   # nur bei gleichem Radius vergleichbar
+    r['r_neu'] = bool(v) and v.get('r') != r['r']
     r['d_n'] = r['n'] - v['n'] if v and v.get('n') is not None else None
 n_total = sum(r['n'] for r in rows)
 robust = [r for r in rows if r['spread'] is not None and r['altsan_n'] >= 8 and r['alt_n'] >= 8]
 top_spread = sorted(robust, key=lambda r: -r['spread'])
-top_rend = sorted(rows, key=lambda r: -r['rend'])
-over_mw = sum(1 for r in rows if r['disc'] < 0)
+rrows = [r for r in rows if r.get('rend') is not None]   # Städte mit Mietschätzung (Median ab 5 Inseraten)
+drows = [r for r in rows if r.get('disc') is not None]
+top_rend = sorted(rrows, key=lambda r: -r['rend'])
+over_mw = sum(1 for r in drows if r['disc'] < 0)
 unter50 = sum(1 for r in rows if r['leist_qm'] < 50)
 SHOW_TAGE = False   # start_date ist bei einem Teil der Quellen das Importdatum (Cluster 18.10.2026), Wert noch nicht belastbar
 tage_rows = [r for r in rows if r.get('tage') is not None] if SHOW_TAGE else []
@@ -310,6 +313,13 @@ def cite(name, detail, url):
     SRC.append((name, detail, url))
 
 kurz_leverage = ''
+if PREV:
+    _gl = [r for r in rows if r['d_qm'] is not None]
+    _n_prev = sum(v['n'] for v in PREV.values())
+    if _gl:
+        _auf = sum(1 for r in _gl if r['d_qm'] > 0); _ab = sum(1 for r in _gl if r['d_qm'] < 0)
+        _mx = max(_gl, key=lambda r: r['d_qm']); _mn = min(_gl, key=lambda r: r['d_qm'])
+        kurz_leverage += f"<li>Die Auswertung umfasst {de(n_total)} Wohnungsinserate nach {de(_n_prev)} im Vormonat, in {sum(1 for r in rows if r.get('r_neu'))} Städten mit geändertem Radius. In den {len(_gl)} Städten mit gleichem Radius stieg der Median-Angebotspreis in {_auf} und sank in {_ab}, am stärksten in {_mx['c']} ({sg(_mx['d_qm'],1)} %) und {_mn['c']} ({sg(_mn['d_qm'],1)} %).</li>"
 if robust:
     _pos = [x for x in robust if x['spread'] > 0]
     _top = max(robust, key=lambda x: x['spread'])
@@ -343,9 +353,9 @@ if ZS:
     _za = sorted([r for r in rows if r.get('vor1979') is not None], key=lambda r: -r['vor1979'])
     alt_block = (block('Anteil der Wohngebäude mit Baujahr bis 1979 (Zensus 2022), %', bars([(r['c'], r['vor1979']) for r in _za[:10]] + [(r['c'], r['vor1979']) for r in _za[-6:]], ' %', dec=0, lab=200, signed=False, vmin=0, rowh=22))
                  + src(f'Quelle: Zensus 2022, Stichtag 15.05.2022, Gebäude mit Wohnraum je Gemeinde. Oben die 10 ältesten Bestände, unten die 6 jüngsten. Gebäude bis 1979 fallen vor die erste Wärmeschutzverordnung und sind der typische Sanierungsbestand. Spanne über alle {len(_za)} Städte: {de(_za[-1]["vor1979"],1)} % ({_za[-1]["c"]}) bis {de(_za[0]["vor1979"],1)} % ({_za[0]["c"]}).'))
-_sp = sorted(rows, key=lambda r: -r['spread_eur'])
+_sp = sorted(rrows, key=lambda r: -r['spread_eur'])
 spread_block = (block(f'Bruttorendite minus 12-Monats-Euribor ({de(F["euribor"]["m12"],2)} %), Prozentpunkte', bars([(r['c'], r['spread_eur']) for r in _sp[:10]] + [(r['c'], r['spread_eur']) for r in _sp[-6:]], ' Pp', dec=1, lab=200, rowh=22))
-                + src(f'Median-Bruttorendite der Stadt abzüglich 12-Monats-Euribor. Unter 2,0 bis 2,5 Prozentpunkten trägt die Miete den Flipper-Zins nicht; Halten statt Verkaufen rechnet sich dann nicht. {sum(1 for r in rows if r["spread_eur"] < 2.5)} von {len(rows)} Städten liegen unter 2,5 Prozentpunkten.'))
+                + src(f'Median-Bruttorendite der Stadt abzüglich 12-Monats-Euribor. Unter 2,0 bis 2,5 Prozentpunkten trägt die Miete den Flipper-Zins nicht; Halten statt Verkaufen rechnet sich dann nicht. {sum(1 for r in rrows if r["spread_eur"] < 2.5)} von {len(rrows)} Städten mit Mietschätzung liegen unter 2,5 Prozentpunkten.'))
 unter_gesamt = sum(r["unter_n"] for r in rows if r.get("unter_n", -1) >= 0) / max(1, sum(r["unter_basis"] for r in rows if r.get("unter_basis"))) * 100
 kurz_stimmung = ''
 if (D/'stimmung.json').exists() and (D/'markt.json').exists():
@@ -375,7 +385,7 @@ cover = f'''<section class="cover-page">
 <li>Der Bauzins über 10 Jahre steigt im Oktober auf {de(bz,2)} % (September {de(P['bauzins']['sep26'],2)} %, Vorjahr {de(bz_vj,2)} %). Variable Wohnungsbaukredite kosten {de(F['mfi_wohnen']['okt26']['var'],2)} %.</li>
 <li>Kaufpreise geben nach, Mieten steigen. Wohnungen sind nominal {de(abs(P['greix']['etw_yoy']),1)} % günstiger als vor einem Jahr, Angebotsmieten {de(G['mieten']['greix_yoy'],1)} % teurer. Sanierung kostet {de(P['baupreise']['instand_yoy'],1)} % mehr, die Marge hängt damit stärker am Einkaufspreis.</li>
 {kurz_leverage}
-<li>{de(unter_gesamt)} % der bewerteten Inserate in den {len(rows)} Städten sind auf oder unter Leverage-Marktwert angeboten, am häufigsten in {', '.join(f"{r['c']} ({de(r['unter_pct'])} %)" for r in _unter[:3])}. Die Bruttorendite liegt in {sum(1 for r in rows if r["spread_eur"] < 2.5)} von {len(rows)} Städten weniger als 2,5 Prozentpunkte über dem 12-Monats-Euribor.</li>
+<li>{de(unter_gesamt)} % der bewerteten Inserate in den {len(rows)} Städten sind auf oder unter Leverage-Marktwert angeboten, am häufigsten in {', '.join(f"{r['c']} ({de(r['unter_pct'])} %)" for r in _unter[:3])}. Die Bruttorendite liegt in {sum(1 for r in rrows if r["spread_eur"] < 2.5)} von {len(rrows)} Städten mit Mietschätzung weniger als 2,5 Prozentpunkte über dem 12-Monats-Euribor.</li>
 {kurz_stimmung}
 </ul>
 <div class="toc avoid"><h3>Inhalt</h3><ol>__TOC__</ol></div>
@@ -560,9 +570,9 @@ def city_table(rs):
             return na(v, lambda x: de(x)+' €') + f'<span class="r">n={n}{" ⚠" if (v is not None and n < 10) else ""}</span>'
         body += (f'<tr><td class="c">{r["c"]}<span class="r">{r["r"]} km</span></td><td>{de(r["n"])}</td><td class="b">{de(r["qm"])} €</td>'
                  f'<td>{grp(r.get("altsan"), r.get("altsan_n", 0))}</td><td>{grp(r.get("alt"), r.get("alt_n", 0))}</td>'
-                 f'<td class="b">{na(r["spread"], lambda v: de(v)+" €") if not klein else "k. A."}</td><td>{de(r["rend"],1)} %</td><td>{sg(-r["disc"],1)} %</td><td>{na(r["unter_pct"], lambda v: de(v)+" %")}</td>'
+                 f'<td class="b">{na(r["spread"], lambda v: de(v)+" €") if not klein else "k. A."}</td><td>{na(r["rend"], lambda v: de(v,1)+" %")}</td><td>{na(r["disc"], lambda v: sg(-v,1)+" %")}</td><td>{na(r["unter_pct"], lambda v: de(v)+" %")}</td>'
                  + (f'<td>{na(r.get("tage"), lambda v: de(v))}</td>' if SHOW_TAGE else '')
-                 + (f'<td>{na(r["d_qm"], lambda v: sg(v,1)+" %")}</td>' if PREV else '') + '</tr>')
+                 + (f'<td>{"Radius neu" if r.get("r_neu") else na(r["d_qm"], lambda v: sg(v,1)+" %")}</td>' if PREV else '') + '</tr>')
     return ('<table class="t sm"><thead><tr><th>Stadt</th><th>Inserate</th><th>Median €/m²</th><th>Unsaniert 1950 bis 1994</th><th>Bestand 1950 bis 1994</th>'
             f'<th>Abschlag unsaniert</th><th>Brutto&shy;rendite</th><th>Angebot ggü. Marktwert</th><th>Anteil unter Marktwert</th>' + ('<th>Tage online</th>' if SHOW_TAGE else '') + ('<th>Preis Δ Vormonat</th>' if PREV else '') + f'</tr></thead><tbody>{body}</tbody></table>')
 half = (len(rows) + 1) // 2
@@ -573,7 +583,7 @@ tage_block = (block('Wie lange Wohnungen online sind (Median der aktiven Inserat
 s5 = f'''<section class="sec"><h2>§ · Angebotsmarkt Deutschland: {len(rows)} Städte</h2>
 <p class="intro">Auswertung aus der Leverage-Datenbank: {de(n_total)} aktive Wohnungsinserate, abgerufen am {LEV_ABRUF}. Medianwerte im Umkreis um die Stadtmitte.{'' if LEV_NEU or not _alle else ' Die Angebotsdaten entsprechen dem Abruf der Vorausgabe, ein Vormonatsvergleich entfällt deshalb.'}</p>
 {kpis(kpi(de(n_total),'Ausgewertete Inserate',f'{len(rows)} Städte, alle Bundesländer'),
-      kpi(f'{over_mw} von {len(rows)}','Städte mit Angeboten über Marktwert','Median Angebot ggü. Leverage-Bewertung'),
+      kpi(f'{over_mw} von {len(drows)}','Städte mit Angeboten über Marktwert','Median Angebot ggü. Leverage-Bewertung'),
       kpi(de(top_rend[0]['rend'],1)+' %',f'Höchste Bruttorendite',top_rend[0]['c']), cols=3)}
 {block('Größter Abschlag unsaniert ggü. Bestand gleicher Baujahre (1950 bis 1994), € je m²', bars([(r['c'], r['spread']) for r in top_spread[:12]], ' €', dec=0, signed=False, lab=200))}
 {src('Nur Städte mit mindestens 8 Inseraten je Gruppe.')}
@@ -583,14 +593,14 @@ s5 = f'''<section class="sec"><h2>§ · Angebotsmarkt Deutschland: {len(rows)} S
 {spread_block}
 {greix_block}
 {alt_block}
-{note(f'Die größten Abschläge für unsanierte Wohnungen gegenüber dem Bestand gleicher Baujahre zeigen {spread_top3}. Die höchsten Bruttorenditen liegen in {", ".join(r["c"] for r in top_rend[:3])} bei Preisen von {de(min(r["qm"] for r in top_rend[:3]))} bis {de(max(r["qm"] for r in top_rend[:3]))} € je m² und {de(min(r["n"] for r in top_rend[:3]))} bis {de(max(r["n"] for r in top_rend[:3]))} Inseraten je Stadt. In {over_mw} von {len(rows)} Städten liegt der Median der Angebote über der Leverage-Bewertung.')}
+{note(f'Die größten Abschläge für unsanierte Wohnungen gegenüber dem Bestand gleicher Baujahre zeigen {spread_top3}. Die höchsten Bruttorenditen liegen in {", ".join(r["c"] for r in top_rend[:3])} bei Preisen von {de(min(r["qm"] for r in top_rend[:3]))} bis {de(max(r["qm"] for r in top_rend[:3]))} € je m² und {de(min(r["n"] for r in top_rend[:3]))} bis {de(max(r["n"] for r in top_rend[:3]))} Inseraten je Stadt. In {over_mw} von {len(drows)} Städten liegt der Median der Angebote über der Leverage-Bewertung.')}
 
 <div class="block avoid"><h3>Median-Angebotspreis Eigentumswohnungen, € je m²</h3><div class="mapw">{de_map(rows,'qm',lambda v: de(v),'€ je m²',qm_breaks)}</div></div>
 {src('Kreisgröße nach Anzahl der Inserate. Alle Werte stehen zusätzlich in der Tabelle.')}
-<div class="block avoid"><h3>Bruttomietrendite (Median), %</h3><div class="mapw">{de_map(rows,'rend',lambda v: de(v,1)+" %",'Bruttorendite',rend_breaks)}</div></div>
+<div class="block avoid"><h3>Bruttomietrendite (Median), %</h3><div class="mapw">{de_map(rrows,'rend',lambda v: de(v,1)+" %",'Bruttorendite',rend_breaks)}</div></div>
 {src('Bruttorendite: Leverage-Mietschätzung (Jahreskaltmiete) geteilt durch Angebotspreis, Median der Inserate mit Bewertung.')}
 <div class="block"><h3>Alle Städte im Überblick (sortiert nach Preis je m²)</h3>{city_table(rows)}</div>
-{src('Unsaniert: Zustand laut Inserat sanierungsbedürftig. Bestand: Alle Inserate derselben Baujahre 1950 bis 1994. Abschlag: Median Bestand minus Median unsaniert, € je m². Werte nur ab 5 Inseraten je Gruppe und 50 Inseraten je Stadt (sonst k. A.). ⚠ = unter 10 Inserate. Angebot ggü. Marktwert: Positiver Wert heißt teurer angeboten als die Leverage-Bewertung. Radius siehe Methodik. Angebotspreise sind keine Kaufpreise.')}
+{src('Unsaniert: Zustand laut Inserat sanierungsbedürftig. Bestand: Alle Inserate derselben Baujahre 1950 bis 1994. Abschlag: Median Bestand minus Median unsaniert, € je m². Werte nur ab 5 Inseraten je Gruppe und 50 Inseraten je Stadt (sonst k. A.). ⚠ = unter 10 Inserate. Angebot ggü. Marktwert: Positiver Wert heißt teurer angeboten als die Leverage-Bewertung. Radius siehe Methodik. Preis Δ Vormonat nur bei gleichem Radius wie im Vormonat. Angebotspreise sind keine Kaufpreise.')}
 </section>'''
 
 
@@ -800,7 +810,7 @@ if FEEDS and FEEDS.get('meldungen'):
 s_recht = ''
 if G.get('recht_neu'):
     _rz = ''.join(f'<tr><td class="c">{x["titel"]}<span class="r">{x["datum"]}</span></td><td>{x["kern"]}</td></tr>' for x in G['recht_neu'])
-    s_recht = f'''<section class="sec"><h2>§ · Neu in Recht und Steuern</h2>
+    s_recht = f'''<section class="sec avoid"><h2>§ · Neu in Recht und Steuern</h2>
 <p class="intro">Beschlüsse, Entwürfe und Förderänderungen seit der Vorausgabe mit Bezug zu Immobilienhandel, Grunderwerbsteuer und Förderung.</p>
 {block('Änderungen seit der Vorausgabe', f'<table class="t"><tbody>{_rz}</tbody></table>')}
 {src('Entwürfe und Bundestagsbeschlüsse sind noch nicht in Kraft. Quellen im Quellenverzeichnis.')}
@@ -817,7 +827,7 @@ for a, b, c in SRC:
 src_html = ''.join(f'<li>{a} · {b}<br><span class="url">{c}</span></li>' for a, b, c in src_items)
 s11 = f'''<section class="sec"><h2>§ · Methodik und Quellen</h2>
 <p>Jede Zahl in diesem Report stammt aus einer der unten genannten Quellen oder ist eine nachvollziehbare Berechnung daraus. Annahmen in Rechenbeispielen sind direkt beim Beispiel genannt. Amtliche Daten erscheinen mit Verzögerung, deshalb steht bei jeder Kennzahl der Bezugszeitraum.</p>
-<p><b>Leverage-Angebotsdaten:</b> Aktive Inserate für Eigentumswohnungen zum Kauf aus mehreren Portalen, ohne Fremddatenbanken, Abruf {LEV_ABRUF}. Medianwerte je Stadt im Umkreis von 5 km um die Stadtmitte. In großen Städten 2 bis 3 km, weil eine Abfrage höchstens 1.000 Inserate zählt. In Städten mit weniger als 150 Inseraten im 5-km-Umkreis 10 km, dieser Umkreis kann Nachbarorte einschließen (z. B. Mainz und Wiesbaden, Potsdam und Berlin-Wannsee). Der verwendete Radius steht in der Tabelle unter dem Stadtnamen. Der Zustand stammt aus der Inseratsangabe, das Baujahr aus dem Inserat. Mieten und Marktwerte sind Schätzungen des Leverage-Bewertungsmodells, keine Angebotsmieten. Angebotspreise sind keine Kaufpreise.</p>
+<p><b>Leverage-Angebotsdaten:</b> Aktive Inserate für Eigentumswohnungen zum Kauf aus mehreren Portalen, ohne Fremddatenbanken, Abruf {LEV_ABRUF}. Medianwerte je Stadt im Umkreis von 5 km um die Stadtmitte. In großen Städten {min(r['r'] for r in rows)} bis 3 km, weil eine Abfrage höchstens 1.000 Inserate zählt. In Städten mit weniger als 150 Inseraten im 5-km-Umkreis 10 km, dieser Umkreis kann Nachbarorte einschließen (z. B. Mainz und Wiesbaden, Potsdam und Berlin-Wannsee). Der verwendete Radius steht in der Tabelle unter dem Stadtnamen. Der Zustand stammt aus der Inseratsangabe, das Baujahr aus dem Inserat. Mieten und Marktwerte sind Schätzungen des Leverage-Bewertungsmodells, keine Angebotsmieten. Angebotspreise sind keine Kaufpreise.</p>
 <p><b>Grenzen dieser Ausgabe:</b> Kreisgenaue amtliche Daten zu Wanderung, Alter und Eigentum folgen im Quartalsreport. Für einige Kennzahlen lagen nur Sekundärquellen mit Verweis auf den Herausgeber vor (GREIX-Mietindex, Grunderwerbsteuersätze). Sie sind im Quellenverzeichnis so gekennzeichnet.</p>
 <h3>Quellenverzeichnis</h3><ol class="srcl">{src_html}</ol>
 <div class="block avoid"><h3>Rechtlicher Hinweis</h3>
