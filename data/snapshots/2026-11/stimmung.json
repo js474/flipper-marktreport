@@ -1,0 +1,376 @@
+{
+ "bop_hh": {
+  "preiserwartung_12m_mittel": {
+   "wert": 4.7,
+   "einheit": "% Mittelwert erwartete Veränderung regionaler Immobilienpreise in 12 Monaten",
+   "zeitraum": "2026-11",
+   "vormonat": 4.7,
+   "reihe": [
+    [
+     "2026-07",
+     5.7
+    ],
+    [
+     "2026-08",
+     4.7
+    ],
+    [
+     "2026-09",
+     4.9
+    ],
+    [
+     "2026-10",
+     4.7
+    ],
+    [
+     "2026-11",
+     4.7
+    ]
+   ]
+  },
+  "anteil_steigend": {
+   "wert": 55,
+   "vormonat": 56,
+   "reihe": [
+    [
+     "2026-07",
+     61
+    ],
+    [
+     "2026-08",
+     58
+    ],
+    [
+     "2026-09",
+     55
+    ],
+    [
+     "2026-10",
+     56
+    ],
+    [
+     "2026-11",
+     55
+    ]
+   ]
+  },
+  "anteil_fallend": {
+   "wert": 11,
+   "vormonat": 10,
+   "reihe": [
+    [
+     "2026-07",
+     7
+    ],
+    [
+     "2026-08",
+     10
+    ],
+    [
+     "2026-09",
+     9
+    ],
+    [
+     "2026-10",
+     10
+    ],
+    [
+     "2026-11",
+     11
+    ]
+   ]
+  },
+  "quelle": "Deutsche Bundesbank, Studie zu Erwartungen von Privatpersonen (BOP-HH), Immobilienpreiserwartungen November 2026, veröffentlicht 11.12.2026 (Oktoberwerte laut gleicher Seite)",
+  "url": "https://www.bundesbank.de/en/bundesbank/research/survey-on-consumer-expectations-bop-hh/real-estate-price-expectations-848340"
+ },
+ "ifo": {
+  "klima": {
+   "wert": -24.0,
+   "vormonat": -24.7,
+   "vorjahr": -23.0,
+   "zeitraum": "2026-10",
+   "reihe": [
+    [
+     "2025-10",
+     -23.0
+    ],
+    [
+     "2025-11",
+     -19.3
+    ],
+    [
+     "2025-12",
+     -20.6
+    ],
+    [
+     "2026-01",
+     -20.9
+    ],
+    [
+     "2026-02",
+     -17.7
+    ],
+    [
+     "2026-03",
+     -19.5
+    ],
+    [
+     "2026-04",
+     -28.2
+    ],
+    [
+     "2026-05",
+     -29.5
+    ],
+    [
+     "2026-06",
+     -31.0
+    ],
+    [
+     "2026-07",
+     -29.0
+    ],
+    [
+     "2026-08",
+     -22.5
+    ],
+    [
+     "2026-09",
+     -24.7
+    ],
+    [
+     "2026-10",
+     -24.0
+    ]
+   ]
+  },
+  "storno": {
+   "wert": 15.5,
+   "vormonat": 14.1,
+   "vorjahr": 8.0,
+   "zeitraum": "2026-10"
+  },
+  "auftragsmangel": {
+   "wert": 40.5,
+   "vormonat": 41.3,
+   "vorjahr": 44.4,
+   "zeitraum": "2026-10"
+  },
+  "quelle": "ifo Institut, Pressemitteilung „Wohnungsbaukonjunktur bleibt schwach“ vom 17.11.2026 (Oktober 2026; Septemberklima revidiert auf -24,7); Vorjahr Oktober 2025 laut cash-online 17.11.2025",
+  "url": "https://www.ifo.de/en/press-release/2026-11-17/residential-construction-remains-weak",
+  "hinweis": "Novemberwert erscheint Mitte Dezember.",
+  "url2": "https://www.cash-online.de/a/wohnungsbau-ifo-geschaeftsklima-rutscht-wieder-leicht-ab-706412/"
+ },
+ "konsumklima": {
+  "prognose": {
+   "wert": -30.2,
+   "vormonat": -30.9,
+   "vorjahr": -23.4,
+   "zeitraum": "2026-12",
+   "reihe": [
+    [
+     "2025-12",
+     -23.4
+    ],
+    [
+     "2026-01",
+     -26.9
+    ],
+    [
+     "2026-02",
+     -24.2
+    ],
+    [
+     "2026-03",
+     -24.8
+    ],
+    [
+     "2026-04",
+     -28.1
+    ],
+    [
+     "2026-05",
+     -33.1
+    ],
+    [
+     "2026-06",
+     -29.7
+    ],
+    [
+     "2026-07",
+     -29.3
+    ],
+    [
+     "2026-08",
+     -29.4
+    ],
+    [
+     "2026-09",
+     -26.8
+    ],
+    [
+     "2026-10",
+     -30.6
+    ],
+    [
+     "2026-11",
+     -30.9
+    ],
+    [
+     "2026-12",
+     -30.2
+    ]
+   ]
+  },
+  "anschaffung": {
+   "wert": -11.5,
+   "vormonat": -11.9,
+   "vorjahr": -6.0,
+   "zeitraum": "2026-11",
+   "reihe": [
+    [
+     "2025-11",
+     -6.0
+    ],
+    [
+     "2025-12",
+     -7.5
+    ],
+    [
+     "2026-01",
+     -4.0
+    ],
+    [
+     "2026-02",
+     -9.3
+    ],
+    [
+     "2026-03",
+     -10.9
+    ],
+    [
+     "2026-04",
+     -14.4
+    ],
+    [
+     "2026-05",
+     -13.2
+    ],
+    [
+     "2026-06",
+     -13.4
+    ],
+    [
+     "2026-07",
+     -9.9
+    ],
+    [
+     "2026-08",
+     -9.8
+    ],
+    [
+     "2026-09",
+     -10.8
+    ],
+    [
+     "2026-10",
+     -11.9
+    ],
+    [
+     "2026-11",
+     -11.5
+    ]
+   ]
+  },
+  "einkommen": {
+   "wert": -13.9,
+   "vormonat": -15.7,
+   "vorjahr": -0.1,
+   "zeitraum": "2026-11"
+  },
+  "konjunktur": {
+   "wert": -1.6,
+   "vormonat": 2.1,
+   "vorjahr": -1.1,
+   "zeitraum": "2026-11"
+  },
+  "sparneigung": {
+   "wert": 15.6,
+   "vormonat": 17.2,
+   "zeitraum": "2026-11"
+  },
+  "quelle": "NIM Konsumklima powered by GfK, Pressemeldung vom 26.11.2026 (Befragung 28.10. bis 09.11.2026), veröffentlicht bei NielsenIQ; Vorjahreswerte November 2025 aus Pressemeldung vom 27.11.2025",
+  "url": "https://nielseniq.com/global/de/news-center/2026/konsumklima-konsumklima-kaum-aufhellung-vor-weihnachten/",
+  "url2": "https://nielseniq.com/global/de/news-center/2025/konsumklima-stabilisierung-zum-jahresende/"
+ },
+ "zinserwartung": {
+  "kurz": {
+   "steigend": null,
+   "gleich": 80,
+   "fallend": null
+  },
+  "lang": {
+   "steigend": null,
+   "fallend": 67
+  },
+  "lang_vorjahr": {
+   "steigend": 60,
+   "gleich": 20,
+   "fallend": 20
+  },
+  "bauzins10": 4.24,
+  "quelle": "Interhyp Zins-Update November 2026 (Bankenpanel), Pressemitteilung vom 12.11.2026 (ots); Vorjahr: Interhyp Bankenpanel November 2025 (cash-online, 06.11.2025)",
+  "url": "https://www.interhyp.de/ueber-interhyp/presse/interhyp-zinsupdate-november-26/",
+  "hinweis": "November-PM nennt nur: rund 80 % kurzfristig gleichbleibend, zwei Drittel langfristig fallend; übrige Anteile nicht beziffert. interhyp.de-Seite nennt abweichend rund 4,30 % (PM über ots: 4,24 %).",
+  "url2": "https://www.finanznachrichten.de/nachrichten-2026-11/70114603-die-bauzinsen-sind-nach-dem-hoechststand-im-oktober-leicht-gesunken-das-interhyp-bankenpanel-erwartet-kurzfristig-stabile-zinsen-langfristig-eher-ei-007.htm"
+ },
+ "ezb_ces": {
+  "hauspreis_12m": {
+   "wert": 3.3,
+   "vormonat": 3.5,
+   "vorjahr": 3.5,
+   "zeitraum": "2026-10",
+   "einheit": "% winsorisierter Mittelwert, Euroraum"
+  },
+  "kreditzugang": "Nettoanteil mit erschwertem Kreditzugang gegenüber September gestiegen; erwartete Verschärfung in 12 Monaten auf höchstem Stand seit Oktober 2023 (kein Zahlenwert in der Mitteilung). Erwarteter Hypothekenzins in 12 Monaten unverändert 4,9 %",
+  "quelle": "Europäische Zentralbank, Consumer Expectations Survey Oktober 2026, Pressemitteilung vom 27.11.2026",
+  "url": "https://ecb.europa.eu/press/pr/date/2026/html/ecb.pr261127~2e53af695e.en.html"
+ },
+ "umfragen": {
+  "interhyp_mieter_wunsch": {
+   "wert": 68,
+   "einheit": "% der Mieterinnen und Mieter wünschen sich Wohneigentum",
+   "zusatz": "80 % der 23- bis 30-Jährigen; 97 % der Eigentümer zufrieden mit Kauf",
+   "zeitraum": "Befragung 18.08. bis 01.09.2026, n = 1.523",
+   "quelle": "Interhyp Wohntraumstudie 2026, veröffentlicht 21.10.2026",
+   "url": "https://www.interhyp.de/ueber-interhyp/presse/interhyp-wohntraumstudie-oktober-2026/"
+  },
+  "postbank_mieter_wunsch": {
+   "wert": 47.9,
+   "einheit": "% der Mieter würden lieber im Eigentum wohnen",
+   "zusatz": "45,8 % sehen Eigentum am ehesten über Erbschaft erreichbar",
+   "zeitraum": "Juli 2026, YouGov, n = 1.109",
+   "quelle": "Postbank/YouGov-Umfrage, wiedergegeben bei fundresearch.de (dpa), 27.07.2026",
+   "url": "https://www.fundresearch.de/nachrichten/wohnen/2026/07/miete-fuer-viele-schwer-bezahlbar-was-haelt-vom-kauf-ab-540565.php"
+  },
+  "interhyp_leistbarkeit": {
+   "wert": 46,
+   "vorjahr": 39,
+   "einheit": "% sehen Immobilien in der Wunschregion als kaum leistbar",
+   "zusatz": "39 % halten den Markt für überdreht (2025: 35 %)",
+   "zeitraum": "April 2026, n = 1.019",
+   "quelle": "Interhyp Leistbarkeitsstudie 2026, veröffentlicht 10.06.2026",
+   "url": "https://www.interhyp.de/ueber-interhyp/presse/interhyp-leistbarkeitsstudie-2026/"
+  },
+  "dsgv": {
+   "aktien": 28,
+   "sparen_wichtig": 75,
+   "anlageplan": 35,
+   "zeitraum": "2026, über 4.800 Befragte",
+   "quelle": "DSGV Vermögensbarometer 2026, wiedergegeben bei fundresearch.de (dpa), 27.10.2026",
+   "url": "https://www.fundresearch.de/nachrichten/finanzen/2026/10/nur-die-schweizer-sparen-mehr-als-die-deutschen-550152.php"
+  },
+  "quelle": "Interhyp Wohntraumstudie 2026, Interhyp Leistbarkeitsstudie 2026, Postbank/YouGov Juli 2026, DSGV Vermögensbarometer 2026 (Einzelquellen je Eintrag)",
+  "url": "https://www.interhyp.de/ueber-interhyp/presse/interhyp-wohntraumstudie-oktober-2026/"
+ }
+}

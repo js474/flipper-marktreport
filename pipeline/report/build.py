@@ -45,7 +45,7 @@ def na(x, f=lambda v: de(v)):
     return 'k. A.' if x is None else f(x)
 
 # ======================= Berechnungen =======================
-bz, bz_vj = P['bauzins']['sep26'], P['bauzins']['sep25']
+bz, bz_vj = P['bauzins']['okt26'], P['bauzins']['okt25']
 tilg = F['dtb']['tilgung']               # Ø anfängliche Tilgung laut Dr. Klein
 annu = (bz + tilg) / 100
 annu_vj = (bz_vj + tilg) / 100
@@ -67,7 +67,7 @@ fx_san = FX['qm'] * FX['san_qm']
 _EU = F['euribor']; _AUF = _EU['flipper_aufschlag']          # Flipper-Zins: 12-Monats-Euribor + Aufschlag
 fk_zins = _EU['m12'] + _AUF[1]                                  # Rechnung mit 2,5 Prozentpunkten (vorsichtig)
 fk_zins_lo = _EU['m12'] + _AUF[0]                               # Variante 2,0 Prozentpunkte
-fk_zins_vj = _EU['m12_nov25'] + _AUF[1]
+fk_zins_vj = _EU['m12_dez25'] + _AUF[1]
 notar_pct = 1.5
 def flip_cost(grest):
     nk = FX['kauf'] * (grest + notar_pct) / 100
@@ -115,6 +115,10 @@ if _alle:
         pp = R / 'data' / 'snapshots' / _alle[-1] / f'{f}.json'
         if pp.exists():
             PREV.update(json.load(open(pp)))
+LEV_NEU = bool(PREV) and any(PREV.get(c) != s for c, s in S.items())   # False: Leverage-Daten unverändert aus Vorausgabe
+if not LEV_NEU:
+    PREV = None
+LEV_ABRUF = '07.11.2026'   # Abrufdatum der Leverage-Daten im Snapshot
 for r in rows:
     v = (PREV or {}).get(r['c'])
     r['d_qm'] = (r['qm'] / v['qm'] - 1) * 100 if v and v.get('qm') else None
@@ -157,7 +161,8 @@ def bars(items, unit=' %', dec=1, lab=230, w=640, rowh=26, signed=True, vmin=Non
     return svg(w, h, ''.join(o))
 
 def grouped(cats, a, b, la, lb, unit=' %', w=640, h=200, dec=2):
-    lo, hi = min(0, min(a + b) * 1.25), max(0, max(a + b)) * 1.18
+    _v = [x for x in a + b if x is not None]
+    lo, hi = min(0, min(_v) * 1.25), max(0, max(_v)) * 1.18
     l, bt, top = 40, 40, 30
     cw = (w - l - 10) / len(cats)
     Y = lambda v: top + (hi - v) / (hi - lo) * (h - bt - top)
@@ -168,6 +173,7 @@ def grouped(cats, a, b, la, lb, unit=' %', w=640, h=200, dec=2):
     for i, c in enumerate(cats):
         cx = l + cw * i + cw / 2
         for j, (v, col) in enumerate([(a[i], '#9cc9cc'), (b[i], TD)]):
+            if v is None: continue
             x = cx - bw - 3 + j * (bw + 6)
             y0, y1 = sorted([Y(0), Y(v)])
             o.append(f'<rect x="{x}" y="{y0}" width="{bw}" height="{max(y1-y0,1)}" rx="3" fill="{col}"/>')
@@ -354,8 +360,8 @@ cover = f'''<section class="cover-page">
 <p class="lead">Zinsen, Finanzierung, Preise, Angebotsdaten aus {len(rows)} Städten, Baukosten, Zielgruppe und Demografie. Zusammengeführt aus {de(n_total)} aktiven Wohnungsinseraten der Leverage-Datenbank und über 60 amtlichen, institutionellen und Markt-Quellen.</p></div>
 <h2 class="first">Die Lage in sechs Zahlen</h2>
 {kpis(
- kpi(de(bz,2)+' %', 'Bauzins über 10 Jahre', f'Sep 2026, Vorjahr {de(bz_vj,2)} %'),
- kpi(de(F['euribor']['m12'],2)+' %', '12-Monats-Euribor', f'{F["euribor"]["datum"]}, Nov 2025 Ø {de(F["euribor"]["m12_nov25"],2)} %'),
+ kpi(de(bz,2)+' %', 'Bauzins über 10 Jahre', f'Okt 2026, Vorjahr {de(bz_vj,2)} %'),
+ kpi(de(F['euribor']['m12'],2)+' %', '12-Monats-Euribor', f'{F["euribor"]["datum"]}, Dez 2025 Ø {de(F["euribor"]["m12_dez25"],2)} %'),
  kpi(de(kaufkraft,1)+' %', 'Darlehensbudget Käufer', 'bei gleicher Rate wie vor 12 Monaten'),
  cols=3)}
 {kpis(
@@ -366,13 +372,11 @@ cover = f'''<section class="cover-page">
 <h2>Kurzfassung</h2>
 <ul class="sum">
 <li>Der Käufer am Ende hat weniger Budget. Bei gleicher Monatsrate wie vor einem Jahr finanziert ein Haushalt heute {de(abs(kaufkraft),1)} % weniger Darlehen. Ein Haushalt mit Medianeinkommen ({de(ek_med)} € netto) kommt bei 35 % Belastung auf rund {de(darl_med,-3)} € Darlehen, der durchschnittliche Baufinanzierungskredit liegt bei {de(F['dtb']['darlehen'],-3)} €.</li>
-<li>Variable Wohnungsbaukredite kosten {de(F['mfi_wohnen']['sep26']['var'],2)} %, Kredite mit über 10 Jahren Bindung {de(F['mfi_wohnen']['sep26']['j10'],2)} %. Kurzfristiges Geld ist teurer als langfristiges.</li>
-<li>Kaufpreise geben nach, Mieten steigen. Wohnungen sind nominal {de(abs(P['greix']['etw_yoy']),1)} % günstiger als vor einem Jahr, Angebotsmieten {de(G['mieten']['greix_yoy'],1)} % teurer. Das verbessert die Rendite für Kapitalanleger als Käufer.</li>
-<li>Sanierung kostet {de(P['baupreise']['instand_yoy'],1)} % mehr. Gleichzeitig sinken die Wohnungspreise, die Marge hängt damit stärker am Einkaufspreis.</li>
+<li>Der Bauzins über 10 Jahre steigt im Oktober auf {de(bz,2)} % (September {de(P['bauzins']['sep26'],2)} %, Vorjahr {de(bz_vj,2)} %). Variable Wohnungsbaukredite kosten {de(F['mfi_wohnen']['okt26']['var'],2)} %.</li>
+<li>Kaufpreise geben nach, Mieten steigen. Wohnungen sind nominal {de(abs(P['greix']['etw_yoy']),1)} % günstiger als vor einem Jahr, Angebotsmieten {de(G['mieten']['greix_yoy'],1)} % teurer. Sanierung kostet {de(P['baupreise']['instand_yoy'],1)} % mehr, die Marge hängt damit stärker am Einkaufspreis.</li>
 {kurz_leverage}
 <li>{de(unter_gesamt)} % der bewerteten Inserate in den {len(rows)} Städten sind auf oder unter Leverage-Marktwert angeboten, am häufigsten in {', '.join(f"{r['c']} ({de(r['unter_pct'])} %)" for r in _unter[:3])}. Die Bruttorendite liegt in {sum(1 for r in rows if r["spread_eur"] < 2.5)} von {len(rows)} Städten weniger als 2,5 Prozentpunkte über dem 12-Monats-Euribor.</li>
 {kurz_stimmung}
-<li>2025 wurde steuerlich Grundvermögen von {de(G['erbe']['grundvermoegen'],1)} Mrd. € vererbt oder verschenkt, {de(G['erbe']['grund_yoy'],1)} % mehr als im Vorjahr. Bis 2039 erreichen {de(G['boomer']['erwerbspersonen_rente_bis_2039'],1)} Mio. Erwerbspersonen das Rentenalter.</li>
 </ul>
 <div class="toc avoid"><h3>Inhalt</h3><ol>__TOC__</ol></div>
 </section>'''
@@ -389,17 +393,17 @@ if BBK:
         euribor_verlauf = block(f'12-Monats-Euribor, Monatsdurchschnitte, letzte {len(_ep)} Monate', line_chart(_ep, _lo, _hi, dec=2)) + src('Quelle: Deutsche Bundesbank, Geldmarktsätze (EMMI), Zeitreihe ' + BBK['reihen_id_eur12'] + '.')
 EU = F['euribor']
 fz = [EU['m12'] + a for a in EU['flipper_aufschlag']]
-fz_vj = [EU['m12_nov25'] + a for a in EU['flipper_aufschlag']]
-mw, mv = F['mfi_wohnen']['sep26'], F['mfi_wohnen']['sep25']
-cite('Deutsche Bundesbank', 'MFI-Zinsstatistik, Wohnungsbaukredite an private Haushalte nach Zinsbindung, Stand 02.11.2026', F['mfi_wohnen']['url'])
-cite('Deutsche Bundesbank', 'MFI-Zinsstatistik, Kredite an nichtfinanzielle Kapitalgesellschaften, Stand 02.11.2026', F['mfi_unternehmen']['url'])
-cite('Deutsche Bundesbank', 'Geldmarktsätze, Euribor (Quelle EMMI), Tageswerte 05.11.2026 und Monatsdurchschnitte', F['euribor']['url'])
+fz_vj = [EU['m12_dez25'] + a for a in EU['flipper_aufschlag']]
+mw, mv = F['mfi_wohnen']['okt26'], F['mfi_wohnen']['okt25']
+cite('Deutsche Bundesbank', 'MFI-Zinsstatistik, Wohnungsbaukredite an private Haushalte nach Zinsbindung, Stand 02.12.2026', F['mfi_wohnen']['url'])
+cite('Deutsche Bundesbank', 'MFI-Zinsstatistik, Kredite an nichtfinanzielle Kapitalgesellschaften, Stand 02.12.2026', F['mfi_unternehmen']['url'])
+cite('Deutsche Bundesbank', 'Geldmarktsätze, Euribor (Quelle EMMI), Tageswerte 09.12.2026 und Monatsdurchschnitte', F['euribor']['url'])
 cite('Europäische Zentralbank', 'Geldpolitische Beschlüsse vom 29.10.2026', P['ezb']['url'])
 s1 = f'''<section class="sec brk"><h2>§ · Zinsen und Finanzierungsumfeld</h2>
 <p class="intro">Variable Zinsen bestimmen die Kosten der Projektfinanzierung, Zinsen mit 10 Jahren Bindung das Budget der Käuferinnen und Käufer.</p>
-{kpis(kpi(de(bz,2)+' %','Bauzins über 10 Jahre','Sep 2026, Bundesbank'),
-      kpi(de(mw['var'],2)+' %','Wohnungsbaukredit variabel','bis 1 Jahr Zinsbindung, Sep 2026'),
-      kpi(de(F['mfi_unternehmen']['bis1mio_var_sep26'],2)+' %','Unternehmenskredit variabel','bis 1 Mio. €, Sep 2026'), cols=3)}
+{kpis(kpi(de(bz,2)+' %','Bauzins über 10 Jahre','Okt 2026, Bundesbank'),
+      kpi(de(mw['var'],2)+' %','Wohnungsbaukredit variabel','bis 1 Jahr Zinsbindung, Okt 2026'),
+      kpi(de(F['mfi_unternehmen']['bis1mio_var_okt26'],2)+' %','Unternehmenskredit variabel','bis 1 Mio. €, Okt 2026'), cols=3)}
 {kpis(kpi(de(EU['m12'],2)+' %','12-Monats-Euribor','Referenz für variable Flipper-Darlehen, '+EU['datum']),
       kpi(de(fz[0],2)+' %','Flipper-Zins bei 2,0 % Aufschlag','12-Monats-Euribor + 2,0 Prozentpunkte'),
       kpi(de(fz[1],2)+' %','Flipper-Zins bei 2,5 % Aufschlag','12-Monats-Euribor + 2,5 Prozentpunkte'), cols=3)}
@@ -407,12 +411,12 @@ s1 = f'''<section class="sec brk"><h2>§ · Zinsen und Finanzierungsumfeld</h2>
       kpi(de(EU['m6'],2)+' %','6-Monats-Euribor','Tageswert '+EU['datum']),
       kpi(de(P['ezb']['einlage'],2)+' %','EZB-Einlagesatz','zuletzt am 29.10. unverändert'), cols=3)}
 {euribor_verlauf}
-{block('Flipper-Zins (Rechenbeispiel): 12-Monats-Euribor plus Bankaufschlag', f'<p>Variable Projektfinanzierungen für Fix-und-Flip-Vorhaben werden in der Praxis am 12-Monats-Euribor ausgerichtet, die Bank schlägt je nach Bonität, Eigenkapital und Objekt meist 2,0 bis 2,5 Prozentpunkte auf. Beim Stand vom {EU["datum"]} ergibt das {de(fz[0],2)} % bis {de(fz[1],2)} % Zins. Vor einem Jahr (Monatsdurchschnitt November 2025: {de(EU["m12_nov25"],2)} %) lag dieselbe Rechnung bei {de(fz_vj[0],2)} % bis {de(fz_vj[1],2)} %. Je 100.000 € Fremdkapital und Monat Haltedauer kostet das heute {de(round(fz[0]*1000/12))} € bis {de(round(fz[1]*1000/12))} € Zins.</p>')}
+{block('Flipper-Zins (Rechenbeispiel): 12-Monats-Euribor plus Bankaufschlag', f'<p>Variable Projektfinanzierungen für Fix-und-Flip-Vorhaben werden in der Praxis am 12-Monats-Euribor ausgerichtet, die Bank schlägt je nach Bonität, Eigenkapital und Objekt meist 2,0 bis 2,5 Prozentpunkte auf. Beim Stand vom {EU["datum"]} ergibt das {de(fz[0],2)} % bis {de(fz[1],2)} % Zins. Vor einem Jahr (Monatsdurchschnitt Dezember 2025: {de(EU["m12_dez25"],2)} %) lag dieselbe Rechnung bei {de(fz_vj[0],2)} % bis {de(fz_vj[1],2)} %. Je 100.000 € Fremdkapital und Monat Haltedauer kostet das heute {de(round(fz[0]*1000/12))} € bis {de(round(fz[1]*1000/12))} € Zins.</p>')}
 {src('Quelle: Deutsche Bundesbank, Geldmarktsätze (Euribor, Quelle EMMI). Aufschlag 2,0 bis 2,5 Prozentpunkte: Erfahrungswert Team Flippɘr aus Finanzierungen, kein Marktdurchschnitt. Das konkrete Angebot der Bank weicht ab.')}
-{block('Effektivzins Wohnungsbaukredite nach Zinsbindung, Sep 2025 und Sep 2026', grouped(['variabel bis 1 J.','1 bis 5 J.','5 bis 10 J.','über 10 J.'],[mv['var'],mv['j1_5'],mv['j5_10'],mv['j10']],[mw['var'],mw['j1_5'],mw['j5_10'],mw['j10']],'September 2025','September 2026'))}
+{block('Effektivzins Wohnungsbaukredite nach Zinsbindung, Okt 2025 und Okt 2026', grouped(['variabel bis 1 J.','1 bis 5 J.','5 bis 10 J.','über 10 J.'],[mv['var'],mv['j1_5'],mv['j5_10'],mv['j10']],[mw['var'],mw['j1_5'],mw['j5_10'],mw['j10']],'Oktober 2025','Oktober 2026'))}
 {src('Quelle: Deutsche Bundesbank, MFI-Zinsstatistik, Neugeschäft, Effektivzinssatz.')}
 {zins_verlauf}
-{note(f'Der 12-Monats-Euribor, Referenz für variable Flipper-Darlehen, liegt bei {de(EU["m12"],2)} % nach {de(EU["m12_nov25"],2)} % im Durchschnitt November 2025. Das sind {de(EU["m12"]-EU["m12_nov25"],2)} Prozentpunkte mehr. Der 3-Monats-Euribor steht bei {de(EU["m3"],2)} % (November 2025 Ø {de(EU["m3_nov25"],2)} %). Die EZB hat den Einlagesatz am 10.09.2026 auf {de(P["ezb"]["einlage"],2)} % erhöht. Variable Wohnungsbaukredite sind mit {de(mw["var"],2)} % teurer als Kredite mit 5 bis 10 Jahren Bindung ({de(mw["j5_10"],2)} %).')}
+{note(f'Der 12-Monats-Euribor, Referenz für variable Flipper-Darlehen, liegt bei {de(EU["m12"],2)} % nach {de(EU["m12_dez25"],2)} % im Durchschnitt Dezember 2025. Das sind {de(EU["m12"]-EU["m12_dez25"],2)} Prozentpunkte mehr. Der 3-Monats-Euribor steht bei {de(EU["m3"],2)} % (Dezember 2025 Ø {de(EU["m3_dez25"],2)} %). Die EZB hat den Einlagesatz am 10.09.2026 auf {de(P["ezb"]["einlage"],2)} % erhöht. Variable Wohnungsbaukredite sind mit {de(mw["var"],2)} % teurer als Kredite mit 5 bis 10 Jahren Bindung ({de(mw["j5_10"],2)} %).')}
 {block('Kreditvergabe der Banken (Bank Lending Survey, Q3 2026)', f'<p>Die Banken haben ihre Kreditstandards für private Wohnungsbaukredite im dritten Quartal leicht gelockert (Nettoanteil {de(F["bls"]["standards_q3"])} %, nach {sg(F["bls"]["standards_q2"],0)} % im Vorquartal). Die Nachfrage ist das zweite Quartal in Folge deutlich gesunken, die Ablehnungsraten sind weiter gestiegen. Für das vierte Quartal erwarten die Banken unveränderte Standards und einen weiter sinkenden Finanzierungsbedarf.</p>')}
 {src('Quelle: Deutsche Bundesbank, Bank Lending Survey, veröffentlicht 27.10.2026.')}
 </section>'''
@@ -427,7 +431,7 @@ def ftab(a, b, la, lb):
            (f'Fremdkapital ({de(FX["fk"]*100)} % auf Kauf + Sanierung)', a['fk'], b['fk']),
            (f'Zinskosten {FX["monate"]} Monate bei {de(fk_zins,2)} % (Euribor 12 M + 2,5 Pp)', a['zins'], b['zins']),
            (f'Zinskosten bei {de(fk_zins_lo,2)} % (Euribor 12 M + 2,0 Pp)', a['zins_lo'], b['zins_lo']),
-           (f'Zinskosten vor einem Jahr ({de(fk_zins_vj,2)} %, Euribor Nov 2025 + 2,5 Pp)', a['zins_vj'], b['zins_vj']),
+           (f'Zinskosten vor einem Jahr ({de(fk_zins_vj,2)} %, Euribor Dez 2025 + 2,5 Pp)', a['zins_vj'], b['zins_vj']),
            ('Eigenkapitalbedarf inkl. Nebenkosten', a['ek'], b['ek']),
            ('Gesamtkosten bis Verkauf (ohne Makler, Gebühren, Steuern)', a['total'], b['total'])]
     body = ''.join(f'<tr><td class="c">{k}</td><td>{de(x)} €</td><td>{de(y)} €</td></tr>' for k, x, y in rws)
@@ -442,14 +446,14 @@ def btab(a, b, la, lb):
 s2 = f'''<section class="sec"><h2>§ · Zwei Seiten der Finanzierung: Flipper und Käufer</h2>
 <p class="intro">Seite A rechnet eine Projektfinanzierung mit variablem Flipper-Darlehen (12-Monats-Euribor plus Aufschlag), Seite B eine Eigennutzer-Finanzierung mit 10 Jahren Zinsbindung. Die Annahmen stehen unter der jeweiligen Tabelle.</p>
 {block('Seite A: Was der Flipper finanziert (Rechenbeispiel Wohnung)', ftab(flip_by, flip_nw, 'Bayern (3,5 % GrESt)', 'NRW (6,5 % GrESt)'))}
-{src(f'Annahmen: Kaufpreis {de(FX["kauf"])} €, {FX["qm"]} m², Sanierung {de(FX["san_qm"])} € je m², Haltedauer {FX["monate"]} Monate, Zins = 12-Monats-Euribor ({de(_EU["m12"],2)} % am {_EU["datum"]}, Bundesbank) plus 2,5 Prozentpunkte Bankaufschlag (Erfahrungswert Team Flippɘr, Variante 2,0 Prozentpunkte als eigene Zeile). Vorjahr: Monatsdurchschnitt November 2025 plus 2,5 Prozentpunkte. Der Bundesbank-Durchschnitt für variable Unternehmenskredite bis 1 Mio. € liegt bei {de(F["mfi_unternehmen"]["bis1mio_var_sep26"],2)} % (Sep 2026) und ist für Projektfinanzierungen meist nicht erreichbar.')}
+{src(f'Annahmen: Kaufpreis {de(FX["kauf"])} €, {FX["qm"]} m², Sanierung {de(FX["san_qm"])} € je m², Haltedauer {FX["monate"]} Monate, Zins = 12-Monats-Euribor ({de(_EU["m12"],2)} % am {_EU["datum"]}, Bundesbank) plus 2,5 Prozentpunkte Bankaufschlag (Erfahrungswert Team Flippɘr, Variante 2,0 Prozentpunkte als eigene Zeile). Vorjahr: Monatsdurchschnitt Dezember 2025 plus 2,5 Prozentpunkte. Der Bundesbank-Durchschnitt für variable Unternehmenskredite bis 1 Mio. € liegt bei {de(F["mfi_unternehmen"]["bis1mio_var_okt26"],2)} % (Okt 2026) und ist für Projektfinanzierungen meist nicht erreichbar.')}
 {note(f'Die Zinskosten des Projekts sind binnen eines Jahres um rund {de(flip_by["zins"]-flip_by["zins_vj"],-1)} € gestiegen. Jeder zusätzliche Monat Haltedauer kostet im Beispiel rund {de(flip_by["zins"]/FX["monate"])} €. Zwischen Bayern und NRW liegen allein bei der Grunderwerbsteuer {de(flip_nw["nk"]-flip_by["nk"])} € Unterschied, die vor Verkauf als Eigenkapital gebunden sind.')}
 <div class="avoid">{block('Seite B: Was der Käufer finanziert (Rechenbeispiel Eigennutzer)', btab(buy_by, buy_nw, 'Bayern', 'NRW'))}
-{src(f'Annahmen: Kaufpreis {de(KX["preis"])} €, Beleihungsauslauf {de(KX["bel"],1)} % und Tilgung {de(tilg,2)} % entsprechen dem Durchschnitt laut Dr. Klein Trendindikator (2. Tertial 2026), Zins laut Bundesbank (über 10 Jahre, Sep 2026). Makler nicht berücksichtigt.')}
+{src(f'Annahmen: Kaufpreis {de(KX["preis"])} €, Beleihungsauslauf {de(KX["bel"],1)} % und Tilgung {de(tilg,2)} % entsprechen dem Durchschnitt laut Dr. Klein Trendindikator (2. Tertial 2026), Zins laut Bundesbank (über 10 Jahre, Okt 2026). Makler nicht berücksichtigt.')}
 {kpis(kpi(de(F['dtb']['darlehen'])+' €','Ø Darlehenshöhe','Dr. Klein, Mai bis Aug 2026'),
       kpi(de(F['dtb']['beleihung'],1)+' %','Ø Beleihungsauslauf','Dr. Klein, Mai bis Aug 2026'),
       kpi(de(F['dtb']['tilgung'],2)+' %','Ø anfängliche Tilgung', F['dtb']['zinsbindung']+' Zinsbindung'), cols=3)}</div>
-{block('Was sich verändert hat', f'<table class="t"><thead><tr><th></th><th>Sep 2025</th><th>Sep 2026</th><th>Differenz</th></tr></thead><tbody><tr><td class="c">Monatsrate für {de(darl)} € Darlehen</td><td>{de(rate_vj)} €</td><td>{de(rate_now)} €</td><td class="b neg">{sg(rate_now-rate_vj,0)} €</td></tr><tr><td class="c">Darlehen bei Rate von {de(rate_vj)} €</td><td>{de(darl)} €</td><td>{de(darl_gleich)} €</td><td class="b neg">{sg(darl_gleich-darl,0)} €</td></tr></tbody></table>')}
+{block('Was sich verändert hat', f'<table class="t"><thead><tr><th></th><th>Okt 2025</th><th>Okt 2026</th><th>Differenz</th></tr></thead><tbody><tr><td class="c">Monatsrate für {de(darl)} € Darlehen</td><td>{de(rate_vj)} €</td><td>{de(rate_now)} €</td><td class="b neg">{sg(rate_now-rate_vj,0)} €</td></tr><tr><td class="c">Darlehen bei Rate von {de(rate_vj)} €</td><td>{de(darl)} €</td><td>{de(darl_gleich)} €</td><td class="b neg">{sg(darl_gleich-darl,0)} €</td></tr></tbody></table>')}
 {note(f'Ein Käufer braucht im Beispiel {de(buy_by["ek"])} € (Bayern) bis {de(buy_nw["ek"])} € (NRW) eigenes Geld. Wer heute dieselbe Rate wie vor einem Jahr tragen kann, bekommt {de(abs(kaufkraft),1)} % weniger Darlehen. Vergleichspreise aus 2025 überschätzen deshalb das heutige Käuferbudget.')}
 </section>'''
 
@@ -472,18 +476,18 @@ s3 = f'''<section class="sec"><h2>§ · Kaufnebenkosten und Förderung</h2>
 # ---------- 4 Preise & Mieten ----------
 cite('Kiel Institut für Weltwirtschaft', 'GREIX Kaufpreisindex Q3 2026, 05.11.2026', P['greix']['url'])
 cite('Kiel Institut für Weltwirtschaft (über epd)', 'GREIX Mietpreisindex Q3 2026, 15.10.2026', G['mieten']['greix_url'])
-cite('Europace AG', 'EPX 9/26, 08.10.2026', P['epx']['url'])
+cite('Europace AG', 'EPX 10/26, 10.11.2026', P['epx']['url'])
 cite('Statistisches Bundesamt', 'Häuserpreisindex Q2 2026, PM Nr. 336 vom 24.09.2026', P['hpi']['url'])
-cite('Statistisches Bundesamt', 'Verbraucherpreisindex September 2026, PM Nr. 364', G['mieten']['vpi_url'])
+cite('Statistisches Bundesamt', 'Verbraucherpreisindex Oktober 2026, PM Nr. 392 vom 11.11.2026', G['mieten']['vpi_url'])
 hpi = P['hpi']['etw_yoy']
 s4 = f'''<section class="sec"><h2>§ · Preise und Mieten</h2>
 <p class="intro">Drei Kaufpreisindizes mit unterschiedlicher Methode (Notarverträge, Finanzierungsfälle, amtliche Transaktionsdaten) und zwei Mietindikatoren.</p>
 {kpis(kpi(sg(P['greix']['etw_qoq'])+' %','GREIX ETW ggü. Vorquartal','Q3 2026, nominal'),
       kpi(sg(P['greix']['etw_yoy'])+' %','GREIX ETW ggü. Vorjahr',f'real {sg(P["greix"]["etw_real_yoy"])} %'),
-      kpi(sg(P['epx']['etw_yoy'],1)+' %','Europace ETW ggü. Vorjahr','Sep 2026'), cols=3)}
-{kpis(kpi(sg(P['epx']['neubau_yoy'],1)+' %','Europace Neubauhäuser','Sep 2026 ggü. Vorjahr'),
+      kpi(sg(P['epx']['etw_yoy'],1)+' %','Europace ETW ggü. Vorjahr','Okt 2026'), cols=3)}
+{kpis(kpi(sg(P['epx']['neubau_yoy'],1)+' %','Europace Neubauhäuser','Okt 2026 ggü. Vorjahr'),
       kpi(sg(G['mieten']['greix_yoy'])+' %','Angebotsmieten (GREIX)','Q3 2026 ggü. Vorjahr'),
-      kpi(sg(G['mieten']['vpi_nettokalt_sep'])+' %','Nettokaltmieten (VPI)','Sep 2026 ggü. Vorjahr'), cols=3)}
+      kpi(sg(G['mieten']['vpi_nettokalt_okt'])+' %','Nettokaltmieten (VPI)','Okt 2026 ggü. Vorjahr'), cols=3)}
 {block('Eigentumswohnungen nach Großstadt, Veränderung zum Vorquartal (GREIX Q3 2026)', bars(list(P['greix']['staedte_qoq'].items())))}
 {src('Quelle: Kiel Institut, GREIX. Hamburg und München in der Veröffentlichung nicht separat ausgewiesen.')}
 {block('Eigentumswohnungen nach Kreistyp, Veränderung zum Vorjahresquartal (Destatis Q2 2026)', bars(list(hpi.items()), lab=300))}
@@ -499,11 +503,11 @@ ST = json.load(open(D/'stimmung.json')) if (D/'stimmung.json').exists() else Non
 s_stimmung = ''
 if ST:
     _b, _i, _k, _z, _e, _u = ST['bop_hh'], ST['ifo'], ST['konsumklima'], ST['zinserwartung'], ST['ezb_ces'], ST['umfragen']
-    cite('Deutsche Bundesbank', 'Studie zu Erwartungen von Privatpersonen (BOP-HH), Immobilienpreiserwartungen September 2026, veröffentlicht 13.10.2026', _b['url'])
-    cite('ifo Institut', 'Konjunkturumfrage Wohnungsbau September 2026 (16.10.2026), Werte wiedergegeben im SHK-Journal; Reihe aus Architekturblatt, cash-online, Börsen-Zeitung, DHZ', _i['url'])
-    cite('NIM Nürnberg Institut für Marktentscheidungen', 'Konsumklima powered by GfK, Pressemitteilung vom 28.10.2026', _k['url'])
-    cite('Interhyp AG', 'Zins-Update Oktober 2026 mit Bankenpanel, 15.10.2026; Vorjahrespanel November 2025 via cash-online', _z['url'])
-    cite('Europäische Zentralbank', 'Consumer Expectations Survey September 2026, Pressemitteilung vom 23.10.2026', _e['url'])
+    cite('Deutsche Bundesbank', 'Studie zu Erwartungen von Privatpersonen (BOP-HH), Immobilienpreiserwartungen November 2026, veröffentlicht 11.12.2026', _b['url'])
+    cite('ifo Institut', 'Konjunkturumfrage Wohnungsbau Oktober 2026, Pressemitteilung vom 17.11.2026; Vorjahreswerte über cash-online (17.11.2025)', _i['url'])
+    cite('NIM Nürnberg Institut für Marktentscheidungen', 'Konsumklima powered by GfK, Pressemitteilung vom 26.11.2026', _k['url'])
+    cite('Interhyp AG', 'Zins-Update November 2026 mit Bankenpanel, 12.11.2026; Vorjahrespanel November 2025 via cash-online', _z['url'])
+    cite('Europäische Zentralbank', 'Consumer Expectations Survey Oktober 2026, Pressemitteilung vom 27.11.2026', _e['url'])
     cite('Interhyp AG', 'Wohntraumstudie 2026, 21.10.2026', _u['interhyp_mieter_wunsch']['url'])
     cite('Interhyp AG', 'Leistbarkeitsstudie 2026, 10.06.2026', _u['interhyp_leistbarkeit']['url'])
     cite('Postbank / YouGov', 'Mieterumfrage Juli 2026, wiedergegeben bei fundresearch.de (dpa), 27.07.2026', _u['postbank_mieter_wunsch']['url'])
@@ -512,23 +516,24 @@ if ST:
     _kp = [(mlabel(t), v) for t, v in _k['anschaffung']['reihe']]; _lo2, _hi2, _st2 = auto_range([v for _, v in _kp])
     _zb = [('Nächste 1 bis 2 Monate gleichbleibend', _z['kurz']['gleich']), ('Nächste 1 bis 2 Monate fallend', _z['kurz']['fallend']), ('Nächste 1 bis 2 Monate steigend', _z['kurz']['steigend']),
            ('Langfristig fallend', _z['lang']['fallend']), ('Langfristig steigend', _z['lang']['steigend']), ('Vorjahrespanel, Erwartung für 2026 steigend', _z['lang_vorjahr']['steigend'])]
+    _zb = [(k, v) for k, v in _zb if v is not None]   # Panel-PM nennt nicht alle Anteile
     s_stimmung = f'''<section class="sec"><h2>§ · Stimmung und Erwartung</h2>
 <p class="intro">Umfragen laufen den amtlichen Zahlen um Monate voraus. Haushalte, Baufirmen und Banken sagen hier, womit sie rechnen.</p>
-{kpis(kpi(sg(_b['preiserwartung_12m_mittel']['wert'])+' %','Erwartete Immobilienpreise in 12 Monaten',f'Haushalte, Mittelwert, Sep 2026 (Aug: {sg(_b["preiserwartung_12m_mittel"]["vormonat"])} %)'),
-      kpi(de(_b['anteil_steigend']['wert'])+' %','Haushalte erwarten steigende Preise',f'Sep 2026, Juli: {de(_b["anteil_steigend"]["reihe"][0][1])} %. Fallend: {de(_b["anteil_fallend"]["wert"])} %'),
-      kpi(sg(_e['hauspreis_12m']['wert'])+' %','Hauspreiserwartung Euroraum',f'EZB-Umfrage Sep 2026, Vorjahr {sg(_e["hauspreis_12m"]["vorjahr"])} %'), cols=3)}
-{kpis(kpi(sg(_i['klima']['wert'],1),'ifo Geschäftsklima Wohnungsbau',f'Saldo Sep 2026, Vorjahr {sg(_i["klima"]["vorjahr"],1)}'),
-      kpi(de(_i['storno']['wert'],1)+' %','Baufirmen mit Stornierungen',f'Wohnungsbau Sep 2026, Vorjahr {de(_i["storno"]["vorjahr"],1)} %'),
-      kpi(de(_i['auftragsmangel']['wert'],1)+' %','Baufirmen mit Auftragsmangel',f'Wohnungsbau Sep 2026, Vorjahr {de(_i["auftragsmangel"]["vorjahr"],1)} %'), cols=3)}
-{kpis(kpi(sg(_k['prognose']['wert'],1),'Konsumklima (Prognose Nov 2026)',f'Vorjahr {sg(_k["prognose"]["vorjahr"],1)} Punkte'),
-      kpi(sg(_k['anschaffung']['wert'],1),'Anschaffungsneigung Okt 2026',f'Vorjahr {sg(_k["anschaffung"]["vorjahr"],1)} Punkte'),
-      kpi(sg(_k['einkommen']['wert'],1),'Einkommenserwartung Okt 2026',f'Vorjahr {sg(_k["einkommen"]["vorjahr"],1)} Punkte'), cols=3)}
+{kpis(kpi(sg(_b['preiserwartung_12m_mittel']['wert'])+' %','Erwartete Immobilienpreise in 12 Monaten',f'Haushalte, Mittelwert, Nov 2026 (Okt: {sg(_b["preiserwartung_12m_mittel"]["vormonat"])} %)'),
+      kpi(de(_b['anteil_steigend']['wert'])+' %','Haushalte erwarten steigende Preise',f'Nov 2026, Juli: {de(_b["anteil_steigend"]["reihe"][0][1])} %. Fallend: {de(_b["anteil_fallend"]["wert"])} %'),
+      kpi(sg(_e['hauspreis_12m']['wert'])+' %','Hauspreiserwartung Euroraum',f'EZB-Umfrage Okt 2026, Vorjahr {sg(_e["hauspreis_12m"]["vorjahr"])} %'), cols=3)}
+{kpis(kpi(sg(_i['klima']['wert'],1),'ifo Geschäftsklima Wohnungsbau',f'Saldo Okt 2026, Vorjahr {sg(_i["klima"]["vorjahr"],1)}'),
+      kpi(de(_i['storno']['wert'],1)+' %','Baufirmen mit Stornierungen',f'Wohnungsbau Okt 2026, Vorjahr {de(_i["storno"]["vorjahr"],1)} %'),
+      kpi(de(_i['auftragsmangel']['wert'],1)+' %','Baufirmen mit Auftragsmangel',f'Wohnungsbau Okt 2026, Vorjahr {de(_i["auftragsmangel"]["vorjahr"],1)} %'), cols=3)}
+{kpis(kpi(sg(_k['prognose']['wert'],1),'Konsumklima (Prognose Dez 2026)',f'Vorjahr {sg(_k["prognose"]["vorjahr"],1)} Punkte'),
+      kpi(sg(_k['anschaffung']['wert'],1),'Anschaffungsneigung Nov 2026',f'Vorjahr {sg(_k["anschaffung"]["vorjahr"],1)} Punkte'),
+      kpi(sg(_k['einkommen']['wert'],1),'Einkommenserwartung Nov 2026',f'Vorjahr {sg(_k["einkommen"]["vorjahr"],1)} Punkte'), cols=3)}
 {block(f'ifo Geschäftsklima Wohnungsbau, Saldo, letzte {len(_ip)} Monate', line_chart(_ip, _lo, _hi, dec=1, unit='', step=_st))}
-{src('Quelle: Konjunkturumfragen des ifo Instituts. Saldo aus positiven und negativen Antworten zu Lage und Erwartung. Oktoberwert erscheint Mitte November.')}
+{src('Quelle: Konjunkturumfragen des ifo Instituts. Saldo aus positiven und negativen Antworten zu Lage und Erwartung. Novemberwert erscheint Mitte Dezember.')}
 {block(f'Anschaffungsneigung der Verbraucher, Punkte, letzte {len(_kp)} Monate', line_chart(_kp, _lo2, _hi2, dec=1, unit='', step=_st2))}
 {src('Quelle: NIM Konsumklima powered by GfK, rund 2.000 Interviews je Monat.')}
 {block('Zinserwartung der Banken (Interhyp-Bankenpanel, Anteil der Institute in %)', bars(_zb, ' %', dec=0, lab=300, signed=False, vmin=0))}
-{src(f'Quelle: Interhyp Zins-Update Oktober 2026. Bauzins 10 Jahre laut Interhyp rund {de(_z["bauzins10"],1)} %. Vorjahr: Interhyp-Panel November 2025, Erwartung für 2026 (60 % steigend, 20 % gleich, 20 % fallend).')}
+{src(f'Quelle: Interhyp Zins-Update November 2026. Die Mitteilung nennt rund {de(_z["kurz"]["gleich"])} % für kurzfristig stabile Zinsen und zwei Drittel für langfristig fallende, die übrigen Anteile nicht. Bauzins 10 Jahre laut Interhyp rund {de(_z["bauzins10"],1)} %. Vorjahr: Interhyp-Panel November 2025, Erwartung für 2026 (60 % steigend, 20 % gleich, 20 % fallend).')}
 {block('Wunsch nach Wohneigentum und Leistbarkeit (Umfragen 2026)', f'<table class="t sm"><thead><tr><th>Kennzahl</th><th>Wert</th><th>Erhebung</th></tr></thead><tbody>'
  f'<tr><td class="c">Mieterinnen und Mieter mit Wunsch nach Wohneigentum</td><td class="b">{de(_u["interhyp_mieter_wunsch"]["wert"])} %</td><td>Interhyp Wohntraumstudie, {_u["interhyp_mieter_wunsch"]["zeitraum"]}</td></tr>'
  f'<tr><td class="c">Davon 23- bis 30-Jährige mit Kaufinteresse</td><td class="b">80 %</td><td>Interhyp Wohntraumstudie 2026</td></tr>'
@@ -538,11 +543,11 @@ if ST:
  f'<tr><td class="c">Halten den Markt für überdreht</td><td class="b">39 %</td><td>Interhyp Leistbarkeitsstudie 2026 (2025: 35 %)</td></tr>'
  f'<tr><td class="c">Eigentümer, die mit dem Kauf zufrieden sind</td><td class="b">97 %</td><td>Interhyp Wohntraumstudie 2026</td></tr>'
  f'<tr><td class="c">Besitzen Aktien oder Wertpapiere</td><td class="b">{de(_u["dsgv"]["aktien"])} %</td><td>DSGV Vermögensbarometer 2026, über 4.800 Befragte</td></tr></tbody></table>')}
-{note(f'{de(_b["anteil_steigend"]["wert"])} % der Haushalte erwarten steigende Preise, im Juli waren es {de(_b["anteil_steigend"]["reihe"][0][1])} %. Die Baufirmen melden mit {de(_i["storno"]["wert"],1)} % so viele Stornierungen wie seit Beginn der Reihe nicht (Vorjahr {de(_i["storno"]["vorjahr"],1)} %), das Klima im Wohnungsbau liegt mit {sg(_i["klima"]["wert"],1)} unter dem Vorjahr ({sg(_i["klima"]["vorjahr"],1)}). Konsumklima und Einkommenserwartung sind binnen eines Jahres von {sg(_k["prognose"]["vorjahr"],1)} auf {sg(_k["prognose"]["wert"],1)} und von {sg(_k["einkommen"]["vorjahr"],1)} auf {sg(_k["einkommen"]["wert"],1)} Punkte gefallen. {de(_u["interhyp_mieter_wunsch"]["wert"])} % der Mieterinnen und Mieter wollen Eigentum, {de(_u["interhyp_leistbarkeit"]["wert"])} % halten es in ihrer Region für kaum leistbar: Die Nachfrage ist da, das Budget fehlt. 80 % der Banken im Interhyp-Panel erwarten kurzfristig stabile Zinsen, langfristig rechnen 60 % mit fallenden.')}
+{note(f'{de(_b["anteil_steigend"]["wert"])} % der Haushalte erwarten steigende Preise, im Juli waren es {de(_b["anteil_steigend"]["reihe"][0][1])} %. Die Baufirmen melden mit {de(_i["storno"]["wert"],1)} % so viele Stornierungen wie seit Januar 2024 nicht (Vorjahr {de(_i["storno"]["vorjahr"],1)} %), das Klima im Wohnungsbau liegt mit {sg(_i["klima"]["wert"],1)} unter dem Vorjahr ({sg(_i["klima"]["vorjahr"],1)}). Konsumklima und Einkommenserwartung sind binnen eines Jahres von {sg(_k["prognose"]["vorjahr"],1)} auf {sg(_k["prognose"]["wert"],1)} und von {sg(_k["einkommen"]["vorjahr"],1)} auf {sg(_k["einkommen"]["wert"],1)} Punkte gefallen. {de(_u["interhyp_mieter_wunsch"]["wert"])} % der Mieterinnen und Mieter wollen Eigentum, {de(_u["interhyp_leistbarkeit"]["wert"])} % halten es in ihrer Region für kaum leistbar: Die Nachfrage ist da, das Budget fehlt. Rund {de(_z["kurz"]["gleich"])} % der Banken im Interhyp-Panel erwarten kurzfristig stabile Zinsen, langfristig rechnen zwei Drittel mit fallenden.')}
 </section>'''
 
 # ---------- 5 Angebotsmarkt ----------
-cite('Leverage Immo GmbH', f'Eigene Auswertung von {de(n_total)} aktiven Wohnungsinseraten in {len(rows)} Städten, Abruf 07.11.2026', 'https://leverage.immo')
+cite('Leverage Immo GmbH', f'Eigene Auswertung von {de(n_total)} aktiven Wohnungsinseraten in {len(rows)} Städten, Abruf {LEV_ABRUF}', 'https://leverage.immo')
 qm_breaks = [2500, 3500, 4500, 6000]
 rend_breaks = [4.0, 4.5, 5.0, 6.0]
 def city_table(rs):
@@ -566,7 +571,7 @@ tage_sorted = sorted(tage_rows, key=lambda r: -r['tage'])
 tage_block = (block('Wie lange Wohnungen online sind (Median der aktiven Inserate, Tage)', bars([(r['c'], r['tage']) for r in tage_sorted[:10]] + [(r['c'], r['tage']) for r in tage_sorted[-6:]], ' Tage', dec=0, signed=False, lab=200, rowh=22, vmin=0))
               + src('Gemessen ab Erstveröffentlichung des Inserats.')) if tage_rows else ''
 s5 = f'''<section class="sec"><h2>§ · Angebotsmarkt Deutschland: {len(rows)} Städte</h2>
-<p class="intro">Auswertung aus der Leverage-Datenbank: {de(n_total)} aktive Wohnungsinserate, abgerufen am 07.11.2026. Medianwerte im Umkreis um die Stadtmitte.</p>
+<p class="intro">Auswertung aus der Leverage-Datenbank: {de(n_total)} aktive Wohnungsinserate, abgerufen am {LEV_ABRUF}. Medianwerte im Umkreis um die Stadtmitte.{'' if LEV_NEU or not _alle else ' Die Angebotsdaten entsprechen dem Abruf der Vorausgabe, ein Vormonatsvergleich entfällt deshalb.'}</p>
 {kpis(kpi(de(n_total),'Ausgewertete Inserate',f'{len(rows)} Städte, alle Bundesländer'),
       kpi(f'{over_mw} von {len(rows)}','Städte mit Angeboten über Marktwert','Median Angebot ggü. Leverage-Bewertung'),
       kpi(de(top_rend[0]['rend'],1)+' %',f'Höchste Bruttorendite',top_rend[0]['c']), cols=3)}
@@ -599,12 +604,12 @@ if MK:
     cite('immowelt', 'Pressemitteilung zum 3. Quartal 2026, 30.09.2026', _iw['url'])
     cite('HAUSGOLD', 'Auswertung Anzeigendauer Q1 2025 bis Q1 2026', MK['hausgold']['url'])
     cite('Argetra GmbH', 'Halbjahresbericht Zwangsversteigerungen 1/2026 (Juli 2026, via Haufe) und Jahresbericht 2025', _zv['url'])
-    cite('Statistisches Bundesamt', 'Baugenehmigungen, Konjunkturindikator buw110 (Stand 16.10.2026) und PM Nr. 370 vom 16.10.2026', _bg['url'])
-    cite('Europace AG', 'Hauspreisindex EPX September 2026, 08.10.2026', _ex['url'])
+    cite('Statistisches Bundesamt', 'Baugenehmigungen, PM Nr. 402 vom 18.11.2026 und Konjunkturindikator buw110', _bg['url'])
+    cite('Europace AG', 'Hauspreisindex EPX Oktober 2026, 10.11.2026', _ex['url'])
     cite('Hypoport SE', 'Operative Kennziffern Q3 2026, 15.10.2026 (Transaktionsvolumen Europace)', _ex['transaktion']['url'])
-    cite('vdp Verband deutscher Pfandbriefbanken', 'Immobilienpreisindex Q2 2026, 10.08.2026', _vd['url'])
+    cite('vdp Verband deutscher Pfandbriefbanken', 'Immobilienpreisindex Q3 2026, Pressemitteilung vom 10.11.2026', _vd['url'])
     _bgp = [(mlabel(t), n) for t, n, _ in _bg['reihe']]; _lo, _hi, _st = auto_range([n for _, n in _bgp])
-    _bgb = block(f'Genehmigte Wohnungen je Monat, letzte {len(_bgp)} Monate', line_chart(_bgp, _lo, _hi, dec=0, unit='', step=_st, lab=60)) + src(f'Quelle: Destatis, Originalwerte, Wohn- und Nichtwohngebäude inkl. Baumaßnahmen im Bestand. Januar bis August 2026: {de(_bg["jan_aug_2026"])} Wohnungen, {sg(_bg["jan_aug_yoy"])} % ggü. Vorjahr. September erscheint Mitte November.')
+    _bgb = block(f'Genehmigte Wohnungen je Monat, letzte {len(_bgp)} Monate', line_chart(_bgp, _lo, _hi, dec=0, unit='', step=_st, lab=60)) + src(f'Quelle: Destatis, Originalwerte, Wohn- und Nichtwohngebäude inkl. Baumaßnahmen im Bestand. Januar bis September 2026: {de(_bg["jan_sep_2026"])} Wohnungen, {sg(_bg["jan_sep_yoy"])} % ggü. Vorjahr. September gerundet laut Pressemitteilung. Oktober erscheint Mitte Dezember.')
     _zvb = block('Zwangsversteigerungstermine Deutschland', bars([(k, n) for k, n, _ in _zv['jahre']] + [(k, n) for k, n, _ in _zv['h1']], '', dec=0, lab=150, signed=False, vmin=0)) + src(f'Quelle: Argetra. 1. Halbjahr 2026: {de(_zv["h1"][-1][1])} Termine ({sg(_zv["h1_2026_yoy"])} %), Verkehrswerte {de(_zv["h1"][-1][2],2)} Mrd. € ({sg(_zv["h1_2026_vw_yoy"])} %), Prognose 2026 rund {de(_zv["prognose_2026"])} Termine. Objektarten 2025: {de(_zv["objekte_2025"]["Ein- und Zweifamilienhäuser"],1)} % Ein- und Zweifamilienhäuser, {de(_zv["objekte_2025"]["Eigentumswohnungen"],1)} % Eigentumswohnungen.')
     _segb = block('Kaufnachfrage nach Preissegment, Mai bis September 2026 ggü. Vorperiode (ImmoScout24)', bars(list(_is['nachfrage_segment'].items()), ' %', dec=0, lab=200)) + src('Quelle: ImmoScout24 WohnBarometer Q3 2026, Kontaktanfragen je Inserat, Bestandswohnungen.')
     _trb = ''
@@ -624,7 +629,7 @@ if MK:
       kpi(sg(_is['nachfrage_miete_pct'],0)+' %','Mietnachfrage je Inserat','ImmoScout24, gleicher Zeitraum'),
       kpi(de(_iw['kaufanfragen_anteil'],1)+' %','Anteil Kaufanfragen an allen Anfragen',f'immowelt Jan bis Aug 2026, Vorjahr {de(_iw["kaufanfragen_anteil_vj"],1)} %'), cols=3)}
 {kpis(kpi(de(_zv['h1'][-1][1]),'Zwangsversteigerungen 1. Hj. 2026',f'{sg(_zv["h1_2026_yoy"])} % ggü. Vorjahr, Ø Verkehrswert {de(_zv["h1_2026_vw_mittel"],-3)} €'),
-      kpi(sg(_bg['jan_aug_yoy'])+' %','Baugenehmigungen Jan bis Aug 2026',f'{de(_bg["jan_aug_2026"])} Wohnungen, Neubau Aug {sg(_bg["aug_neubau_yoy"])} %'),
+      kpi(sg(_bg['jan_sep_yoy'])+' %','Baugenehmigungen Jan bis Sep 2026',f'{de(_bg["jan_sep_2026"])} Wohnungen, Neubau Sep {sg(_bg["sep_neubau_yoy"])} %'),
       kpi(de(_ex['transaktion']['q3_2026'],2)+' Mrd. €','Finanzierungsvolumen Europace Q3',f'Vorjahr {de(_ex["transaktion"]["q3_2025"],2)} Mrd. €'), cols=3)}
 {kpis(kpi(de(GX['bund_q3']['vermarktungsdauer_etw_tage'])+' Tage','Vermarktungsdauer Eigentumswohnungen','GREIX Q3 2026, Median bis Beurkundung') if GX else '',
       kpi(de(GX['bund_q3']['anteil_preissenkung_etw'],1)+' %','Verkäufe mit vorheriger Preissenkung','GREIX Q3 2026, Eigentumswohnungen') if GX else '',
@@ -644,9 +649,9 @@ EG = json.load(open(D/'eigentum.json')) if (D/'eigentum.json').exists() else Non
 reallohn_block = ''; eigentum_blocks = ''; insolvenz_block = ''; insolvenz_kpis = ''
 if EG:
     _rl = EG['reallohn']
-    cite('Statistisches Bundesamt', 'Reallohnindex (zuletzt PM Nr. 308 vom 27.08.2026) und Häuserpreisindex, Basis 2025 = 100, Tabelle Stand 24.09.2026', _rl['url'])
+    cite('Statistisches Bundesamt', 'Reallohnindex (zuletzt PM Nr. 411 vom 26.11.2026) und Häuserpreisindex, Basis 2025 = 100, Tabelle Stand 24.09.2026', _rl['url'])
     reallohn_block = (block('Reallöhne und Wohnimmobilienpreise, Veränderung zum Vorjahresquartal in %', grouped([q for q, _, _ in _rl['reihe']], [a for _, a, _ in _rl['reihe']], [b for _, _, b in _rl['reihe']], 'Reallohnindex', 'Häuserpreisindex', dec=1, h=230))
-                      + src(f'Quelle: Destatis. Reallohn: Nominallohn ({sg(_rl["nominal_q2_26"])} % im 2. Quartal 2026) abzüglich Verbraucherpreise ({sg(_rl["vpi_q2_26"])} %). Häuserpreisindex Q4 2025 und Q1 2026 nach Basisumstellung revidiert. 3. Quartal 2026 erscheint Ende November (Löhne) bzw. Ende Dezember (Preise).'))
+                      + src(f'Quelle: Destatis. Reallohn: Nominallohn ({sg(_rl["nominal_q3_26"])} % im 3. Quartal 2026) abzüglich Verbraucherpreise ({sg(_rl["vpi_q3_26"])} %). Häuserpreisindex Q4 2025 und Q1 2026 nach Basisumstellung revidiert, 3. Quartal 2026 erscheint Ende Dezember.'))
     _mz, _ph, _ev, _zb = EG['mikrozensus'], EG['phf'], EG['evs'], EG['zensus_bund']
     cite('Statistisches Bundesamt', 'Mikrozensus-Zusatzerhebung Wohnen, Eigentumsquote 2006 bis 2022 nach Ländern; West/Ost aus Datenreport 2024, Kapitel 6.1', _mz['url'])
     cite('Deutsche Bundesbank', 'Monatsbericht April 2025, Vermögensbefragung PHF 2023; Anteil mit weiterem Immobilienvermögen aus Monatsbericht April 2023 (Welle 2021)', _ph['url'])
@@ -664,13 +669,13 @@ if EG:
         + block('Wohnungsbestand Deutschland nach Baujahr (Zensus 2022, Anteil der Wohnungen in %)', bars(list(_zb['baujahr'].items()), ' %', dec=1, signed=False, lab=160, vmin=0, rowh=22))
         + src(f'Quelle: Zensus 2022, {de(_zb["wohnungen"])} Wohnungen, Stichtag 15.05.2022. {de(sum(v for k, v in _zb["baujahr"].items() if k in ("vor 1919","1919 bis 1949","1950 bis 1959","1960 bis 1969","1970 bis 1979")),1)} % der Wohnungen sind vor 1980 gebaut. Leerstand {de(_zb["leerstand"],1)} %.'))
     _in = EG['insolvenzen']
-    cite('Statistisches Bundesamt', 'Unternehmensinsolvenzen, PM Nr. 85 (13.03.2026), Nr. 325 (11.09.2026), Nr. 362 (09.10.2026), Tabelle nach Monaten', _in['url'])
+    cite('Statistisches Bundesamt', 'Unternehmensinsolvenzen, PM Nr. 85 (13.03.2026), Nr. 325 (11.09.2026), Nr. 362 (09.10.2026), Nr. 398 (13.11.2026), Nr. 435 (11.12.2026)', _in['url'])
     cite('Creditreform', 'Insolvenzen in Deutschland, 1. Halbjahr 2026, 23.06.2026', _in['url2'])
-    insolvenz_kpis = kpis(kpi(de(_in['h1_2026']), 'Unternehmensinsolvenzen 1. Hj. 2026', f'{sg(_in["h1_2026_yoy"])} % ggü. Vorjahr, Juli {sg(_in["jul_2026_yoy"])} %'),
+    insolvenz_kpis = kpis(kpi(de(_in['h1_2026']), 'Unternehmensinsolvenzen 1. Hj. 2026', f'{sg(_in["h1_2026_yoy"])} % ggü. Vorjahr, September {sg(_in["sep_2026_yoy"])} %'),
                           kpi(de(_in['bau_je10k_h1_2026'],1), 'Insolvenzen je 10.000 Baufirmen', f'1. Hj. 2026, alle Branchen 36,2; Vorjahr {de(_in["bau_je10k_h1_2025"],1)}'),
                           kpi(sg(_in['bau_yoy_h1_2026_creditreform'])+' %', 'Bauinsolvenzen ggü. Vorjahr', 'Creditreform, 1. Hj. 2026 (2025: ' + sg(_in['bau_yoy_2025_creditreform']) + ' %)'), cols=3)
     insolvenz_block = (block('Unternehmensinsolvenzen je Monat, alle Branchen', bars(_in['monate_2025'] + _in['monate_2026'], '', dec=0, signed=False, lab=90, vmin=0, rowh=20))
-                       + src(f'Quelle: Destatis, beantragte Unternehmensinsolvenzen nach Monaten, Stand 09.10.2026. 2025 gesamt {de(_in["gesamt_2025"])} ({sg(_in["gesamt_2025_yoy"])} %). Das Baugewerbe liegt mit {de(_in["bau_je10k_2025"])} Insolvenzen je 10.000 Unternehmen (2025) deutlich über dem Durchschnitt von {de(_in["gesamt_je10k_2025"])}.'))
+                       + src(f'Quelle: Destatis, beantragte Unternehmensinsolvenzen nach Monaten, Stand 11.12.2026. 2025 gesamt {de(_in["gesamt_2025"])} ({sg(_in["gesamt_2025_yoy"])} %). Das Baugewerbe liegt mit {de(_in["bau_je10k_2025"])} Insolvenzen je 10.000 Unternehmen (2025) deutlich über dem Durchschnitt von {de(_in["gesamt_je10k_2025"])}.'))
 leist = sorted(rows, key=lambda r: -r['leist_qm'])
 s6 = f'''<section class="sec"><h2>§ · Leistbarkeit: Was sich der Käufer leisten kann</h2>
 <p class="intro">Der erzielbare Verkaufspreis hängt am Darlehen, das ein typischer Haushalt bekommt. Die Rechnung geht vom Median-Haushaltsnettoeinkommen aus.</p>
@@ -692,7 +697,7 @@ cite('Statistisches Bundesamt', 'Mieten und Mietbelastung, Mikrozensus 2022, Tab
 
 # ---------- 7 Kosten, Energie, Regulierung ----------
 cite('Statistisches Bundesamt', 'Baupreisindex August 2026, PM Nr. 360 vom 09.10.2026', P['baupreise']['url'])
-cite('Statistisches Bundesamt', 'Baugenehmigungen August 2026, PM Nr. 370 vom 16.10.2026', P['baugen']['url'])
+cite('Statistisches Bundesamt', 'Baugenehmigungen September 2026, PM Nr. 402 vom 18.11.2026', P['baugen']['url'])
 cite('Statistisches Bundesamt', 'Baufertigstellungen 2025, PM Nr. 174 vom 22.05.2026', Z['fertig']['url'])
 cite('Statistisches Bundesamt', 'Zensus 2022, Heizungsart, PM Zensus 45', Z['heizung']['url'])
 cite('Bundesregierung', 'Neues Gebäudemodernisierungsgesetz, 29.07.2026', G['geg']['url'])
@@ -701,7 +706,7 @@ heiz = [(k, v) for k, v in Z['heizung'].items() if k != 'url']
 s7 = f'''<section class="sec"><h2>§ · Baukosten, Energie und Regulierung</h2>
 {kpis(kpi(sg(P['baupreise']['instand_yoy'])+' %','Instandhaltung Wohngebäude','Aug 2026 ggü. Vorjahr'),
       kpi(de(Z['fertig']['2025']),'Fertiggestellte Wohnungen 2025',f'{sg(Z["fertig"]["yoy"])} % ggü. 2024'),
-      kpi(de(P['baugen']['jan_aug']),'Genehmigte Wohnungen',f'Jan bis Aug 2026, {sg(P["baugen"]["jan_aug_yoy"])} %'), cols=3)}
+      kpi(de(P['baugen']['jan_sep']),'Genehmigte Wohnungen',f'Jan bis Sep 2026, {sg(P["baugen"]["jan_sep_yoy"])} %'), cols=3)}
 {block('Preisanstieg einzelner Gewerke, Aug 2026 ggü. Vorjahr', bars([('Dachdeckerarbeiten',P['baupreise']['dach']),('Zimmer- und Holzbau',P['baupreise']['zimmer']),('Elektro, Sicherheit, IT',P['baupreise']['elektro']),('Erdarbeiten',P['baupreise']['erd']),('Instandhaltung gesamt',P['baupreise']['instand_yoy']),('Neubau Wohngebäude gesamt',P['baupreise']['wohn_yoy']),('Heizung inkl. Wärmepumpe',P['baupreise']['heizung'])], vmin=0, lab=220))}
 {src('Quelle: Destatis, Baupreisindex, PM Nr. 360 vom 09.10.2026.')}
 {insolvenz_kpis}
@@ -722,16 +727,16 @@ cite('Statistisches Bundesamt', 'Wohnungsbestand Ende 2025, PM Nr. 250 vom 16.07
 cite('Statistisches Bundesamt', 'Wohnfläche nach Eigentümern und Mietern, Tabelle WO4', Z['flaeche']['url2'])
 cite('Statistisches Bundesamt', 'Eigentumsquote, Mikrozensus 2022', Z['eigentum']['url'])
 cite('Statistisches Bundesamt', 'Privathaushalte nach Haushaltsgröße, Tabellenstand 13.04.2026', Z['haushalte']['url'])
-cite('Statistisches Bundesamt', 'Reallöhne 2. Quartal 2026, PM Nr. 308 vom 27.08.2026', Z['loehne']['url'])
-cite('Bundesagentur für Arbeit', 'Arbeitsmarkt im Oktober 2026, 30.10.2026', Z['alq']['url'])
+cite('Statistisches Bundesamt', 'Reallöhne 3. Quartal 2026, PM Nr. 411 vom 26.11.2026', Z['loehne']['url'])
+cite('Bundesagentur für Arbeit', 'Arbeitsmarkt im November 2026, 27.11.2026', Z['alq']['url'])
 eig = sorted(Z['eigentum']['laender'].items(), key=lambda x: -x[1])
 s8 = f'''<section class="sec"><h2>§ · Zielgruppe: Haushalte, Einkommen, Wohnfläche</h2>
 {kpis(kpi(de(Z['flaeche']['je_wohnung'],1)+' m²','Ø Wohnfläche je Wohnung','Bestand Ende 2025'),
       kpi(de(Z['flaeche']['je_person'],1)+' m²','Ø Wohnfläche je Person','Bestand Ende 2025'),
       kpi(de(Z['flaeche']['neubau25'],1)+' m²','Ø Neubauwohnung 2025',f'2007: {de(Z["flaeche"]["neubau07"],1)} m²'), cols=3)}
 {kpis(kpi(de(Z['haushalte']['single'],1)+' %','Einpersonenhaushalte','2025, Anteil aller Haushalte'),
-      kpi(sg(Z['loehne']['real'])+' %','Reallöhne','Q2 2026 ggü. Vorjahr'),
-      kpi(de(Z['alq']['okt26'],1)+' %','Arbeitslosenquote',f'Okt 2026, Vorjahr {de(Z["alq"]["okt25"],1)} %'), cols=3)}
+      kpi(sg(Z['loehne']['real'])+' %','Reallöhne','Q3 2026 ggü. Vorjahr'),
+      kpi(de(Z['alq']['nov26'],1)+' %','Arbeitslosenquote',f'Nov 2026, Vorjahr {de(Z["alq"]["nov25"],1)} %'), cols=3)}
 {block('Wohnfläche Eigentümer und Mieter (Mikrozensus 2022)', f'<table class="t"><thead><tr><th></th><th>je Wohnung</th><th>je Person</th></tr></thead><tbody><tr><td class="c">Eigentümerhaushalte</td><td>{de(Z["flaeche"]["eig_wohnung"],1)} m²</td><td>{de(Z["flaeche"]["eig_person"],1)} m²</td></tr><tr><td class="c">Mieterhaushalte</td><td>{de(Z["flaeche"]["miet_wohnung"],1)} m²</td><td>{de(Z["flaeche"]["miet_person"],1)} m²</td></tr></tbody></table>')}
 {block('Eigentumsquote nach Bundesland (Mikrozensus 2022, Anteil Eigentümerhaushalte)', bars(eig, ' %', signed=False, lab=200, rowh=24, vmin=0))}
 {src('Quelle: Destatis, Eigentumsquote, Mikrozensus Zusatzprogramm Wohnen 2022. Deutschland gesamt '+de(Z['eigentum']['de'],1)+' %.')}
@@ -791,6 +796,18 @@ if FEEDS and FEEDS.get('meldungen'):
 </section>'''
     cite('Diverse Herausgeber', f'Pressemitteilungen und Meldungen aus {len(FEEDS["feeds_ok"])} RSS-Feeds, Zeitraum ab {FEEDS["zeitraum_ab"]}, siehe Kapitel Meldungen des Monats', 'siehe Einzellinks im Kapitel')
 
+# ---------- Neu in Recht und Steuern (nur wenn demo.json recht_neu enthält) ----------
+s_recht = ''
+if G.get('recht_neu'):
+    _rz = ''.join(f'<tr><td class="c">{x["titel"]}<span class="r">{x["datum"]}</span></td><td>{x["kern"]}</td></tr>' for x in G['recht_neu'])
+    s_recht = f'''<section class="sec"><h2>§ · Neu in Recht und Steuern</h2>
+<p class="intro">Beschlüsse, Entwürfe und Förderänderungen seit der Vorausgabe mit Bezug zu Immobilienhandel, Grunderwerbsteuer und Förderung.</p>
+{block('Änderungen seit der Vorausgabe', f'<table class="t"><tbody>{_rz}</tbody></table>')}
+{src('Entwürfe und Bundestagsbeschlüsse sind noch nicht in Kraft. Quellen im Quellenverzeichnis.')}
+</section>'''
+    for x in G['recht_neu']:
+        cite(x['url'].split('/')[2].replace('www.', ''), f'{x["titel"]}, {x["datum"]}', x['url'])
+
 # ---------- Methodik / Quellen ----------
 seen, src_items = set(), []
 for a, b, c in SRC:
@@ -798,9 +815,9 @@ for a, b, c in SRC:
         continue
     seen.add((a, b)); src_items.append((a, b, c))
 src_html = ''.join(f'<li>{a} · {b}<br><span class="url">{c}</span></li>' for a, b, c in src_items)
-s11 = f'''<section class="sec brk"><h2>§ · Methodik und Quellen</h2>
+s11 = f'''<section class="sec"><h2>§ · Methodik und Quellen</h2>
 <p>Jede Zahl in diesem Report stammt aus einer der unten genannten Quellen oder ist eine nachvollziehbare Berechnung daraus. Annahmen in Rechenbeispielen sind direkt beim Beispiel genannt. Amtliche Daten erscheinen mit Verzögerung, deshalb steht bei jeder Kennzahl der Bezugszeitraum.</p>
-<p><b>Leverage-Angebotsdaten:</b> Aktive Inserate für Eigentumswohnungen zum Kauf aus mehreren Portalen, ohne Fremddatenbanken, Abruf 07.11.2026. Medianwerte je Stadt im Umkreis von 5 km um die Stadtmitte. In großen Städten 2 bis 3 km, weil eine Abfrage höchstens 1.000 Inserate zählt. In Städten mit weniger als 150 Inseraten im 5-km-Umkreis 10 km, dieser Umkreis kann Nachbarorte einschließen (z. B. Mainz und Wiesbaden, Potsdam und Berlin-Wannsee). Der verwendete Radius steht in der Tabelle unter dem Stadtnamen. Der Zustand stammt aus der Inseratsangabe, das Baujahr aus dem Inserat. Mieten und Marktwerte sind Schätzungen des Leverage-Bewertungsmodells, keine Angebotsmieten. Angebotspreise sind keine Kaufpreise.</p>
+<p><b>Leverage-Angebotsdaten:</b> Aktive Inserate für Eigentumswohnungen zum Kauf aus mehreren Portalen, ohne Fremddatenbanken, Abruf {LEV_ABRUF}. Medianwerte je Stadt im Umkreis von 5 km um die Stadtmitte. In großen Städten 2 bis 3 km, weil eine Abfrage höchstens 1.000 Inserate zählt. In Städten mit weniger als 150 Inseraten im 5-km-Umkreis 10 km, dieser Umkreis kann Nachbarorte einschließen (z. B. Mainz und Wiesbaden, Potsdam und Berlin-Wannsee). Der verwendete Radius steht in der Tabelle unter dem Stadtnamen. Der Zustand stammt aus der Inseratsangabe, das Baujahr aus dem Inserat. Mieten und Marktwerte sind Schätzungen des Leverage-Bewertungsmodells, keine Angebotsmieten. Angebotspreise sind keine Kaufpreise.</p>
 <p><b>Grenzen dieser Ausgabe:</b> Kreisgenaue amtliche Daten zu Wanderung, Alter und Eigentum folgen im Quartalsreport. Für einige Kennzahlen lagen nur Sekundärquellen mit Verweis auf den Herausgeber vor (GREIX-Mietindex, Grunderwerbsteuersätze). Sie sind im Quellenverzeichnis so gekennzeichnet.</p>
 <h3>Quellenverzeichnis</h3><ol class="srcl">{src_html}</ol>
 <div class="block avoid"><h3>Rechtlicher Hinweis</h3>
@@ -831,8 +848,8 @@ h3{{font-size:11.5px;font-weight:700;margin:0 0 10px;line-height:1.4}}
 .kpi .v{{font-size:19px;font-weight:800;color:{TD};line-height:1.15;white-space:nowrap}}
 .kpi .l{{font-size:9.5px;font-weight:700;margin-top:6px;line-height:1.35}}
 .kpi .s{{font-size:8.5px;color:{MUT};margin-top:3px;line-height:1.35}}
-.sum{{padding-left:16px;margin:0 0 10px}}.sum li{{margin-bottom:6px;font-size:10.3px}}
-.toc ol{{columns:2;column-gap:28px;padding-left:18px;margin:0}}.toc li{{margin-bottom:5px}}
+.sum{{padding-left:16px;margin:0 0 8px}}.sum li{{margin-bottom:4px;font-size:10.2px}}
+.toc ol{{columns:2;column-gap:28px;padding-left:18px;margin:0}}.toc li{{margin-bottom:1px;font-size:9.8px;line-height:1.45}}.toc h3{{margin-bottom:6px}}
 .t{{width:100%;border-collapse:collapse;font-size:10px}}
 .t th{{text-align:left;font-size:8.5px;text-transform:uppercase;letter-spacing:.4px;color:{MUT};border-bottom:1.5px solid {T};padding:7px 8px;vertical-align:bottom;line-height:1.35}}
 .t td{{padding:8px;border-bottom:1px solid #e6eeef;vertical-align:top;line-height:1.45}}
@@ -859,7 +876,7 @@ def feinschliff(h):
     h = re.sub(r'(?<=\d) (?=Prozentpunkte)', '\u00a0', h)
     h = h.replace('CO2', 'CO₂')
     return h
-SECS = [x for x in [s1, s2, s3, s4, s_stimmung, s5, s_markt, s6, s7, s8, s9, s_feeds, s11] if x]
+SECS = [x for x in [s1, s2, s3, s4, s_stimmung, s5, s_markt, s6, s7, s8, s9, s_feeds, s_recht, s11] if x]
 _titel = []
 def _kopf(sec):
     m = re.search(r'(<h2>.*?</h2>\s*(?:<p class="intro">.*?</p>\s*)?(?:<div class="kpis[^"]*">.*?<!--/kpis-->\s*)?)', sec, re.S)

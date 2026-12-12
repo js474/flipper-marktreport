@@ -1,0 +1,108 @@
+{
+  "bauzins": {
+    "okt26": 4.3,
+    "sep26": 4.13,
+    "aug26": 4.04,
+    "jul26": 3.92,
+    "jan26": 3.84,
+    "okt25": 3.71,
+    "sep25": 3.79,
+    "quelle": "Deutsche Bundesbank, MFI-Zinsstatistik, Wohnungsbaukredite an private Haushalte, Neugeschäft, Zinsbindung über 10 Jahre (Effektivzinssatz), Stand 02.12.2026",
+    "url": "https://www.bundesbank.de/resource/blob/615022/f83a780ee70764cd5dd7398d28c5454c/472B63F073F071307366337C94F8C870/s510atgv-data.pdf"
+  },
+  "neugeschaeft": {
+    "okt26": 7806,
+    "okt25": 8775,
+    "sep26": 8165,
+    "aug26": 7674,
+    "jul26": 9684,
+    "quelle": "Deutsche Bundesbank, MFI-Zinsstatistik, Neugeschäftsvolumen Zinsbindung über 10 Jahre (Mio. EUR), Stand 02.12.2026",
+    "url": "https://www.bundesbank.de/resource/blob/650658/62f026ad6e4557b35f065593938478fc/472B63F073F071307366337C94F8C870/s510atsuhde-data.pdf"
+  },
+  "ezb": {
+    "einlage": 2.5,
+    "letzte_aenderung": "Erhöhung um 0,25 Prozentpunkte am 10.09.2026",
+    "letzte_sitzung": "29.10.2026 unverändert",
+    "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.de.html"
+  },
+  "bund10": {
+    "wert": 3.21,
+    "datum": "08.12.2026",
+    "url": "https://www.bundesbank.de/resource/blob/945128/36dfc33a60c9a71cf792cbb97d3a9336/472B63F073F071307366337C94F8C870/2026-12-08-rendite-download.pdf"
+  },
+  "greix": {
+    "etw_qoq": 0.5,
+    "etw_yoy": -0.2,
+    "etw_real_yoy": -3.0,
+    "efh_yoy": 0.9,
+    "mfh_yoy": -2.4,
+    "staedte_qoq": {
+      "Köln": 2.8,
+      "Frankfurt": 2.4,
+      "Düsseldorf": 0.8,
+      "Stuttgart": -0.1,
+      "Berlin": -0.9
+    },
+    "url": "https://www.kielinstitut.de/media/news/apartment-prices-below-prior-year-level-for-the-first-time-in-more-than-two-years/",
+    "veroeffentlicht": "05.11.2026"
+  },
+  "epx": {
+    "etw_index": 216.49,
+    "etw_mom": -0.87,
+    "etw_yoy": -1.24,
+    "bestand_yoy": 0.0,
+    "neubau_yoy": 2.6,
+    "url": "https://europace.de/epx-10-26-wohnungspreise-lassen-aufhorchen-waehrend-neubau-und-bestandshaeuser-zulegen/",
+    "veroeffentlicht": "10.11.2026"
+  },
+  "hpi": {
+    "gesamt_yoy": 0.6,
+    "etw_yoy": {
+      "TOP-7-Metropolen": -0.4,
+      "Kreisfreie Großstädte außerhalb der Metropolen": 2.0,
+      "Dicht besiedelte ländliche Kreise": -1.8,
+      "Dünn besiedelte ländliche Kreise": -0.6
+    },
+    "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/09/PD26_336_61262.html",
+    "veroeffentlicht": "24.09.2026"
+  },
+  "baupreise": {
+    "wohn_yoy": 5.5,
+    "instand_yoy": 6.0,
+    "dach": 7.6,
+    "zimmer": 7.2,
+    "elektro": 7.2,
+    "erd": 6.1,
+    "heizung": 5.2,
+    "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/10/PD26_360_61261.html",
+    "veroeffentlicht": "09.10.2026"
+  },
+  "baugen": {
+    "sep": 20800,
+    "sep_yoy": -14.8,
+    "jan_sep": 190200,
+    "jan_sep_yoy": 8.4,
+    "mfh_jan_sep": 101800,
+    "mfh_yoy": 9.3,
+    "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_402_3111.html",
+    "veroeffentlicht": "18.11.2026"
+  },
+  "wanderung": {
+    "netto25": 235000,
+    "netto24": 430000,
+    "geburtendefizit25": -352000,
+    "bev_veraenderung": -0.1,
+    "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/06/PD26_184_12411.html"
+  },
+  "vpi": {
+    "nov26": 2.6,
+    "okt26": 2.8,
+    "kern": 2.2,
+    "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_417_611.html"
+  },
+  "leerstand": {
+    "quote": 4.3,
+    "stichtag": "15.05.2022",
+    "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/Zensus2022-Pressemitteilungen/PM_zenus2022_46.html"
+  }
+}
