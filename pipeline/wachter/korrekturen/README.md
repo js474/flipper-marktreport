@@ -11,4 +11,6 @@ Lesezeile für den Prompt (einmalig von Johannes in einem Chat einzubauen):
 Format jeder Datei: je Korrektur ein Abschnitt mit Datum, Beleg (Fehlertext, Lauf, Sheet-Zeile), Regel. Erledigte Korrekturen bleiben stehen, bis Johannes sie in den Prompt übernommen hat.
 
 ## Aufgaben mit Lesezeile
-(noch keine, Stand 15.12.2026)
+Stand 18.12.2026, geprüft per list_triggers:
+- Mit Lesezeile: trig_01VjTYqxffsrVUd1N5fcw4qQ, trig_013Z48QFg6m2awZL7JuySh7B, trig_01PwhD9AQePwzPKKng96mc82
+- Ohne Lesezeile: trig_01QwFz2GtDts1ZEW8UkMqND6 (Fehler-Wächter Automationen, liest SELBSTHEILUNG.md deshalb nicht), trig_01WsDP9kKf7CzSt5KpvyAFk9 (Trial-Reels Planung)
